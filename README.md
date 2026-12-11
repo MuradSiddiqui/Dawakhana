@@ -1,1 +1,73 @@
-IyBNdWZlZWQgZSBhYW0gRGF3YWtoYW5hIC0gSGVhbHRoY2FyZSBDbGluaWMgV2Vic2l0ZQoKQSBtb2Rlcm4sIHJlc3BvbnNpdmUgc2luZ2xlLXBhZ2Ugd2Vic2l0ZSBmb3IgTXVmZWVkIGUgYWFtIERhd2FraGFuYSwgYnVpbHQgd2l0aCBOZXh0LmpzIDE1IGFuZCBUYWlsd2luZCBDU1MuIFRoZSBzaXRlIGZlYXR1cmVzIGEgY2xlYW4sIHByb2Zlc3Npb25hbCBkZXNpZ24gd2l0aCBBcmFiaWMvVXJkdSB0ZXh0IHN1cHBvcnQgYW5kIGNvbXByZWhlbnNpdmUgY2xpbmljIGluZm9ybWF0aW9uLgoKIyMg8J+MnyBGZWF0dXJlcwoKLSAqKk1vZGVybiBEZXNpZ24qKgotICoqTXVsdGlsaW5ndWFsIFN1cHBvcnQqKgotICoqUmVzcG9uc2l2ZSBMYXlvdXQqKgotICoqU0VPIE9wdGltaXplZCoqCi0gKipHb29nbGUgTWFwcyoqCi0gKipDb250YWN0IEZvcm1zKioKLSAqKkRhaWx5IEhlcmJhbCBCbG9nKiogLSBhIG5ldyBoZXJiYWwgcmVtZWR5IHBvc3QgZXZlcnkgZGF5IGluIEVuZ2xpc2ggYW5kIFVyZHUgKGh0dHBzOi8vd3d3LmRhd2FraGFuYWEucGsvYmxvZykKCiMjIPCfj5fvuI8gVGVjaCBTdGFjawoKLSAqKkZyYW1ld29yayoqOiBOZXh0LmpzIDE1IChBcHAgUm91dGVyKQotICoqTGFuZ3VhZ2UqKjogVHlwZVNjcmlwdAotICoqU3R5bGluZyoqOiBUYWlsd2luZCBDU1MKLSAqKkljb25zKio6IEx1Y2lkZSBSZWFjdAotICoqRGVwbG95bWVudCoqOiBTdGF0aWMgU2l0ZSBHZW5lcmF0aW9uIChTU0cpCgojIyDwn5qAIFF1aWNrIFN0YXJ0CgojIyMgUHJlcmVxdWlzaXRlcwotIE5vZGUuanMgMTgrIGluc3RhbGxlZAotIG5wbSBvciB5YXJuIHBhY2thZ2UgbWFuYWdlcgoKIyMjIEluc3RhbGxhdGlvbgoKMS4gKipDbG9uZSBvciBkb3dubG9hZCB0aGUgcHJvamVjdCoqCiAgIGBgYGJhc2gKICAgY2QgRGF3YWtoYW5hCiAgIGBgYAoKMi4gKipJbnN0YWxsIGRlcGVuZGVuY2llcyoqCiAgIGBgYGJhc2gKICAgbnBtIGluc3RhbGwKICAgYGBgCgozLiAqKlN0YXJ0IGRldmVsb3BtZW50IHNlcnZlcioqCiAgIGBgYGJhc2gKICAgbnBtIHJ1biBkZXYKICAgYGBgCgo0LiAqKk9wZW4geW91ciBicm93c2VyKioKICAgTmF2aWdhdGUgdG8gYGh0dHA6Ly9sb2NhbGhvc3Q6MzAwMGAKCiMjIyBCdWlsZCBmb3IgUHJvZHVjdGlvbgoKYGBgYmFzaApucG0gcnVuIGJ1aWxkCmBgYAoKVGhpcyBjcmVhdGVzIGEgc3RhdGljIGV4cG9ydCBpbiB0aGUgYG91dC9gIGRpcmVjdG9yeSByZWFkeSBmb3IgZGVwbG95bWVudC4KCgojIyDwn5OEIExpY2Vuc2UKClRoaXMgcHJvamVjdCBpcyBidWlsdCBmb3IgTXVmZWVkIGUgYWFtIERhd2FraGFuYS4gQWxsIHJpZ2h0cyByZXNlcnZlZC4K
+# Mufeed e aam Dawakhana - Healthcare Clinic Website
+
+A modern, responsive website for Mufeed e aam Dawakhana, built with Next.js 15 and Tailwind CSS. The site features a clean, professional design with Arabic/Urdu text support, comprehensive clinic information, and a daily herbal blog in English and Urdu (https://www.dawakhanaa.pk/blog).
+
+## 🌟 Features
+
+- **Modern Design**
+- **Multilingual Support**
+- **Responsive Layout**
+- **SEO Optimized**
+- **Google Maps**
+- **Contact Forms**
+- **Daily Herbal Blog** - a new herbal remedy post every day in English and Urdu, published from Notion (https://www.dawakhanaa.pk/blog)
+
+## 🏗️ Tech Stack
+
+- **Framework**: Next.js 15 (App Router)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **Icons**: Lucide React
+- **Blog CMS**: Notion (via @notionhq/client)
+- **Analytics**: Vercel Analytics
+
+## 🚀 Quick Start
+
+### Prerequisites
+- Node.js 18+ installed
+- npm or yarn package manager
+
+### Environment Variables
+
+The blog reads its posts from a Notion database. Create a `.env.local` file in the project root with:
+
+```bash
+NOTION_TOKEN=...
+NOTION_DATABASE_ID=...
+```
+
+Without these, the blog API returns no posts (see `lib/notion.ts`).
+
+### Installation
+
+1. **Clone or download the project**
+   ```bash
+   cd Dawakhana
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Start development server**
+   ```bash
+   npm run dev
+   ```
+
+4. **Open your browser**
+   Navigate to `http://localhost:3000`
+
+### Build for Production
+
+```bash
+npm run build
+npm run start
+```
+
+This produces a standard Next.js production build. The blog is served by API routes under `app/api/blog`, so the site needs a server runtime and is not a static export.
+
+
+## 📄 License
+
+This project is built for Mufeed e aam Dawakhana. All rights reserved.
