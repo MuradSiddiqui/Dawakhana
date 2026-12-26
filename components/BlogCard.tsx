@@ -6,9 +6,11 @@ import type { BlogPost } from '../lib/notion';
 interface BlogCardProps {
   post: BlogPost;
   language: 'en' | 'ur';
+  /** For the first card: fetch its photo right away. */
+  priority?: boolean;
 }
 
-export default function BlogCard({ post, language }: BlogCardProps) {
+export default function BlogCard({ post, language, priority }: BlogCardProps) {
   const availableLanguages = getAvailableLanguages(post);
 
   const publishDate = new Date(post.publishDate).toLocaleDateString(
@@ -17,6 +19,7 @@ export default function BlogCard({ post, language }: BlogCardProps) {
       year: 'numeric',
       month: 'short',
       day: 'numeric',
+      timeZone: 'UTC',
     }
   );
 
@@ -33,6 +36,7 @@ export default function BlogCard({ post, language }: BlogCardProps) {
             post={post}
             alt={title}
             fill
+            priority={priority}
             sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
             className="object-cover transition-transform duration-700 group-hover:scale-105"
           />
@@ -54,7 +58,7 @@ export default function BlogCard({ post, language }: BlogCardProps) {
 
       <div className="flex flex-1 flex-col p-5 sm:p-7">
         <p className="flex flex-wrap gap-x-4 text-ink-soft">
-          <span>{publishDate}</span>
+          <span suppressHydrationWarning>{publishDate}</span>
           {tags.length > 0 && <span className="font-semibold text-leaf-600">{tags[0]}</span>}
         </p>
         <h2 className="mt-3 line-clamp-2 font-display text-xl font-semibold leading-snug text-leaf-900">

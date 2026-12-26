@@ -1,4 +1,6 @@
 import { Client } from '@notionhq/client';
+import { unstable_cache } from 'next/cache';
+import { articleImagePath } from './site';
 
 // Initialize Notion client
 const notion = new Client({
@@ -38,118 +40,87 @@ export interface BlogPost {
   language: 'en' | 'ur' | 'both';
 }
 
-// Fetch all published blog posts
-export async function getBlogPosts(language: 'en' | 'ur' = 'en'): Promise<BlogPost[]> {
-  try {
-    if (!process.env.NOTION_TOKEN || !process.env.NOTION_DATABASE_ID) {
-      console.warn('Notion credentials not configured');
-      return [];
-    }
+const hasCredentials = () => {
+  if (process.env.NOTION_TOKEN && process.env.NOTION_DATABASE_ID) return true;
+  console.warn('Notion credentials not configured');
+  return false;
+};
 
+// Notion returns at most 100 articles at a time, so keep asking until there are no more.
+async function queryPublishedPosts(): Promise<BlogPost[]> {
+  if (!hasCredentials()) return [];
+
+  const pages: any[] = [];
+  let cursor: string | undefined;
+  do {
     const response = await notion.databases.query({
       database_id: DATABASE_ID,
-      filter: {
-        property: 'Status',
-        select: {
-          equals: 'Published'
-        }
-      },
-      sorts: [
-        {
-          property: 'Publish Date',
-          direction: 'descending'
-        }
-      ]
+      start_cursor: cursor,
+      filter: { property: 'Status', select: { equals: 'Published' } },
+      sorts: [{ property: 'Publish Date', direction: 'descending' }],
     });
+    pages.push(...response.results);
+    cursor = response.next_cursor ?? undefined;
+  } while (cursor);
 
-    return response.results.map((page: any) => transformNotionPage(page, language));
+  return pages.map(transformNotionPage);
+}
+
+// Fetch all published blog posts
+export async function getBlogPosts(): Promise<BlogPost[]> {
+  try {
+    return await queryPublishedPosts();
   } catch (error) {
     console.error('Error fetching blog posts:', error);
     return [];
   }
 }
 
-// Fetch paginated blog posts
-export async function getPaginatedBlogPosts(
-  language: 'en' | 'ur' = 'en',
-  page: number = 1,
-  limit: number = 6
-): Promise<{ posts: BlogPost[]; totalPages: number; currentPage: number; totalPosts: number }> {
-  try {
-    if (!process.env.NOTION_TOKEN || !process.env.NOTION_DATABASE_ID) {
-      console.warn('Notion credentials not configured');
-      return { posts: [], totalPages: 0, currentPage: 1, totalPosts: 0 };
-    }
+// Only what the article cards show, which is about a tenth of the full articles.
+// Errors are passed on, so an empty list is never stored in place of a good one.
+export async function getPostSummaries(): Promise<BlogPost[]> {
+  return (await queryPublishedPosts()).map((post) => ({
+    ...post,
+    content: { en: post.content.en.slice(0, 120), ur: post.content.ur.slice(0, 120) },
+    featuredImage: post.featuredImage && articleImagePath(post),
+  }));
+}
 
-    const startCursor = page > 1 ? undefined : undefined; // For now, we'll get all and paginate client-side
-    // Note: Notion API doesn't support offset-based pagination directly
-    // We'll implement client-side pagination for simplicity
+export function paginate(posts: BlogPost[], page: number, limit = 6) {
+  return {
+    posts: posts.slice((page - 1) * limit, page * limit),
+    totalPages: Math.ceil(posts.length / limit),
+    currentPage: page,
+    totalPosts: posts.length,
+  };
+}
 
+const matchesSlug = (slug: string) => (post: BlogPost) => post.slug.en === slug || post.slug.ur === slug;
+
+// Remembered for five minutes per article, so repeat visits do not wait for Notion.
+const findPost = unstable_cache(
+  async (slug: string): Promise<BlogPost | null> => {
     const response = await notion.databases.query({
       database_id: DATABASE_ID,
       filter: {
-        property: 'Status',
-        select: {
-          equals: 'Published'
-        }
+        or: ['Slug (English)', 'Slug (Urdu)'].flatMap((property) =>
+          [slug, `/${slug}`].map((equals) => ({ property, rich_text: { equals } }))
+        ),
       },
-      sorts: [
-        {
-          property: 'Publish Date',
-          direction: 'descending'
-        }
-      ]
     });
-
-    const allPosts = response.results.map((page: any) => transformNotionPage(page, language));
-    const totalPosts = allPosts.length;
-    const totalPages = Math.ceil(totalPosts / limit);
-    const startIndex = (page - 1) * limit;
-    const endIndex = startIndex + limit;
-    const posts = allPosts.slice(startIndex, endIndex);
-
-    return {
-      posts,
-      totalPages,
-      currentPage: page,
-      totalPosts
-    };
-  } catch (error) {
-    console.error('Error fetching paginated blog posts:', error);
-    return { posts: [], totalPages: 0, currentPage: 1, totalPosts: 0 };
-  }
-}
+    const found = response.results.map(transformNotionPage).find(matchesSlug(slug));
+    // Slugs typed with mixed formatting in Notion can escape the filter above.
+    return found ?? (await queryPublishedPosts()).find(matchesSlug(slug)) ?? null;
+  },
+  ['blog-post'],
+  { revalidate: 300 }
+);
 
 // Fetch a single blog post by slug
-export async function getBlogPost(slug: string, language: 'en' | 'ur' = 'en'): Promise<BlogPost | null> {
+export async function getBlogPost(slug: string): Promise<BlogPost | null> {
+  if (!hasCredentials()) return null;
   try {
-    if (!process.env.NOTION_TOKEN || !process.env.NOTION_DATABASE_ID) {
-      console.warn('Notion credentials not configured');
-      return null;
-    }
-
-    const response = await notion.search({
-      query: '',
-      filter: {
-        property: 'object',
-        value: 'page'
-      },
-      page_size: 100
-    });
-
-    const post = response.results.find((page: any) => {
-      const enSlug = page.properties?.['Slug (English)']?.rich_text?.[0]?.plain_text || '';
-      const urSlug = page.properties?.['Slug (Urdu)']?.rich_text?.[0]?.plain_text || '';
-      const cleanEnSlug = enSlug.startsWith('/') ? enSlug.substring(1) : enSlug;
-      const cleanUrSlug = urSlug.startsWith('/') ? urSlug.substring(1) : urSlug;
-      return cleanEnSlug === slug || cleanUrSlug === slug;
-    });
-
-    if (!post) {
-      return null;
-    }
-
-    return transformNotionPage(post, language);
+    return await findPost(slug);
   } catch (error) {
     console.error('Error fetching blog post:', error);
     return null;
@@ -171,7 +142,7 @@ export async function getFeaturedImageUrl(id: string): Promise<string | null> {
 }
 
 // Transform Notion page to our BlogPost interface
-function transformNotionPage(page: any, language: 'en' | 'ur' = 'en'): BlogPost {
+function transformNotionPage(page: any): BlogPost {
   const properties = page.properties;
   
   // Extract English content

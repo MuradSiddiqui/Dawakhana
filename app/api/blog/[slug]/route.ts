@@ -23,7 +23,7 @@ export async function GET(
       return NextResponse.json(cached.data);
     }
     
-    const post = await getBlogPost(slug, language);
+    const post = await getBlogPost(slug);
     if (!post) {
       return NextResponse.json({ error: 'Post not found' }, { status: 404 });
     }
