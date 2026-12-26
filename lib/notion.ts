@@ -156,6 +156,20 @@ export async function getBlogPost(slug: string, language: 'en' | 'ur' = 'en'): P
   }
 }
 
+// Current link to an article's photo. Only pages of the blog database are served.
+export async function getFeaturedImageUrl(id: string): Promise<string | null> {
+  if (!DATABASE_ID || !/^[0-9a-f]{8}(-?[0-9a-f]{4}){3}-?[0-9a-f]{12}$/i.test(id)) return null;
+  try {
+    const page: any = await notion.pages.retrieve({ page_id: id });
+    const plain = (value = '') => value.replace(/-/g, '');
+    if (plain(page.parent?.database_id) !== plain(DATABASE_ID)) return null;
+    return page.properties['Featured Image']?.files?.[0]?.file?.url ?? null;
+  } catch (error) {
+    console.error('Error fetching blog image:', error);
+    return null;
+  }
+}
+
 // Transform Notion page to our BlogPost interface
 function transformNotionPage(page: any, language: 'en' | 'ur' = 'en'): BlogPost {
   const properties = page.properties;

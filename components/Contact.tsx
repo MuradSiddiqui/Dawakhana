@@ -1,6 +1,6 @@
 'use client';
 import React, { useState } from 'react';
-import { AlertCircle, CheckCircle, Facebook, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
+import { AlertCircle, CheckCircle, Facebook, Instagram, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
 import { contact } from '../data/contact';
 import { useLanguage } from '../lib/LanguageContext';
 import { telUrl, whatsappChatUrl, whatsappUrl } from '../lib/whatsapp';
@@ -47,6 +47,7 @@ Sent from Mufeed e aam Dawakhana website`;
 		{ icon: MessageCircle, title: 'WhatsApp', text: t('contact.chatWhatsApp'), href: whatsappChatUrl, external: true },
 		{ icon: Mail, title: contact.email, text: t('contact.sendEmail'), href: `mailto:${contact.email}`, ltr: true },
 		{ icon: Facebook, title: 'Facebook', text: isRTL ? 'ہمیں فالو کریں' : 'Follow us', href: contact.facebookUrl, external: true },
+		{ icon: Instagram, title: 'Instagram', text: isRTL ? 'ہمیں فالو کریں' : 'Follow us', href: contact.instagramUrl, external: true },
 		{ icon: MapPin, title: isRTL ? t('addresses.hyderabad') : contact.headOfficeAddress, text: t('contact.headOffice') },
 	];
 
@@ -78,7 +79,7 @@ Sent from Mufeed e aam Dawakhana website`;
 								</>
 							);
 							return (
-								<li key={text}>
+								<li key={title}>
 									{href ? (
 										<a href={href} {...(external && { target: '_blank', rel: 'noopener noreferrer' })} className="group flex items-center gap-4 py-4">{body}</a>
 									) : (
@@ -90,7 +91,7 @@ Sent from Mufeed e aam Dawakhana website`;
 					</ul>
 				</div>
 
-				<div className="reveal rounded-[2rem] bg-leaf-50 p-6 sm:p-10">
+				<div className="reveal rounded-[2rem] bg-leaf-50 p-5 sm:p-10">
 					<h3 className="font-display text-2xl font-semibold text-leaf-900">{t('contact.sendMessage')}</h3>
 
 					<div aria-live="polite">

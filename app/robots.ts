@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { siteUrl } from '../lib/site';
 
 export const dynamic = 'force-static';
 
@@ -21,7 +22,7 @@ export default function robots(): MetadataRoute.Robots {
 				crawlDelay: 0,
 			},
 		],
-		sitemap: 'https://dawakhanaa.pk/sitemap.xml',
-		host: 'https://dawakhanaa.pk',
+		sitemap: `${siteUrl}/sitemap.xml`,
+		host: siteUrl,
 	};
 } 

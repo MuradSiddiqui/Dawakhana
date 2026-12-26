@@ -24,3 +24,21 @@ export default function LanguageSwitcher() {
 		</div>
 	);
 }
+
+/** Phones: one button in the header that names the other language. */
+export function LanguageButton() {
+	const { language, setLanguage } = useLanguage();
+	const other: Language = language === 'ur' ? 'en' : 'ur';
+
+	return (
+		<button
+			type="button"
+			lang={other}
+			onClick={() => setLanguage(other)}
+			className="h-12 rounded-full bg-leaf-100 px-3.5 text-sm font-semibold text-leaf-900 active:bg-leaf-200"
+			style={{ lineHeight: 1 }}
+		>
+			{languages[other].name}
+		</button>
+	);
+}

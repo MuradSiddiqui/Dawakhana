@@ -15,11 +15,11 @@ const spoken = [
 
 function Portrait({ src, name, role, width, height, priority }: { src: string; name: string; role: string; width: number; height: number; priority?: boolean }) {
 	return (
-		<figure className="reveal mx-auto w-full max-w-sm">
+		<figure className="reveal mx-auto w-full max-w-[15rem] sm:max-w-sm">
 			<div className="relative">
 				<div className="arch absolute inset-0 translate-x-3 translate-y-3 bg-leaf-200 rtl:-translate-x-3" aria-hidden="true" />
 				<div className="arch relative aspect-[4/5] overflow-clip bg-leaf-100">
-					<Image src={src} alt={name} width={width} height={height} priority={priority} className="h-full w-full object-cover object-top" />
+					<Image src={src} alt={name} width={width} height={height} priority={priority} sizes="(min-width: 640px) 384px, 240px" className="h-full w-full object-cover object-top" />
 				</div>
 			</div>
 			<figcaption className="mt-6 text-center">
@@ -43,7 +43,7 @@ export default function About() {
 			</svg>
 
 			<div className="container-site">
-				<div className="grid items-center gap-12 lg:grid-cols-[1.35fr_1fr] lg:gap-20">
+				<div className="grid items-center gap-8 sm:gap-12 lg:grid-cols-[1.35fr_1fr] lg:gap-20">
 					<div>
 						<h2 className="section-title">{t('about.title')}</h2>
 						<p className="ink-words mt-6 font-display text-2xl font-medium leading-snug text-leaf-700 sm:text-3xl">
@@ -57,7 +57,7 @@ export default function About() {
 					<Portrait src="/images/founderco.jpeg" name={t('about.founder.name')} role={t('heritage.director')} width={784} height={964} />
 				</div>
 
-				<div className="mt-24 grid items-center gap-12 lg:mt-32 lg:grid-cols-[1fr_1.35fr] lg:gap-20">
+				<div className="mt-14 grid items-center gap-8 sm:mt-24 sm:gap-12 lg:mt-32 lg:grid-cols-[1fr_1.35fr] lg:gap-20">
 					<div className="order-last lg:order-first">
 						<Portrait src="/images/founder.jpg" name={t('heritage.founderName')} role={t('heritage.founder')} width={654} height={820} />
 					</div>
@@ -77,9 +77,9 @@ export default function About() {
 					</div>
 				</div>
 
-				<div className="relative mt-20 lg:mt-28">
+				<div className="relative mt-14 sm:mt-20 lg:mt-28">
 					<div className="draw-line absolute bottom-0 start-[7px] top-2 w-0.5 origin-top bg-leaf-300 md:bottom-auto md:start-0 md:top-[7px] md:h-0.5 md:w-full md:origin-left rtl:md:origin-right" aria-hidden="true" />
-					<ol className="grid gap-10 md:grid-cols-3 md:gap-8">
+					<ol className="grid gap-7 md:grid-cols-3 md:gap-8">
 						{timeline.map((key, i) => (
 							<li key={key} className="relative ps-10 md:ps-0">
 								<span className={`absolute start-0 top-2 h-4 w-4 rotate-45 rounded-[50%_50%_50%_0] rounded-tl-none md:static md:block ${i === 2 ? 'bg-crimson-600' : 'bg-leaf-600'}`} aria-hidden="true" />

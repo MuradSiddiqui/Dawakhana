@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import Image from 'next/image';
 import { CalendarPlus, MessageCircle } from 'lucide-react';
 import { branches } from '../data/branches';
 import { useBranch } from '../lib/BranchContext';
@@ -67,12 +68,12 @@ export default function VisitPlanner() {
 	];
 
 	return (
-		<div className="bg-leaf-900 py-20 text-white lg:py-28">
+		<div className="bg-leaf-900 py-14 text-white sm:py-20 lg:py-28">
 			<form onSubmit={send} className="container-site">
 				<h2 className="section-title !text-white">{t('planner.title')}</h2>
 				<p className="mt-4 max-w-[58ch] text-lg text-leaf-100">{t('planner.intro')}</p>
 
-				<div className="mt-12 grid items-start gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
+				<div className="mt-8 grid items-start gap-10 sm:mt-12 sm:gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
 					<div className="min-w-0">
 						<Step number={1} title={t('planner.stepClinic')}>
 							<div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -114,7 +115,7 @@ export default function VisitPlanner() {
 					<div className="lg:sticky lg:top-28">
 						<div className="slip rounded-t-3xl bg-white px-6 pb-10 pt-6 text-ink sm:px-8">
 							<div className="flex items-center gap-4 border-b border-dashed border-leaf-300 pb-5">
-								<img src="/logo.png" alt="" width={500} height={500} className="h-20 w-12 object-cover" />
+								<Image src="/logo.png" alt="" width={80} height={80} className="h-20 w-12 object-cover" />
 								<div>
 									<p className="font-display text-xl font-semibold text-leaf-900">{t('planner.slip')}</p>
 									<p className="text-ink-soft">{t('tools.brand')}</p>
@@ -129,7 +130,7 @@ export default function VisitPlanner() {
 								))}
 								<div className="flex items-baseline justify-between gap-6 py-3">
 									<dt className="text-ink-soft">{t('planner.phone')}</dt>
-									<dd className="font-semibold"><a href={telUrl(selected.phone)} dir="ltr" className="text-leaf-700 underline underline-offset-4">{selected.phone}</a></dd>
+									<dd className="font-semibold"><a href={telUrl(selected.phone)} dir="ltr" className="-my-2.5 inline-block py-2.5 text-leaf-700 underline underline-offset-4">{selected.phone}</a></dd>
 								</div>
 							</dl>
 							<div className="mt-5 grid gap-3">

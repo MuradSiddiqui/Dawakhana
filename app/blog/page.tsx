@@ -58,11 +58,11 @@ export default function BlogPage() {
       <main id="main" className="min-h-screen bg-leaf-50">
         <div className="relative isolate overflow-clip">
           <WaterCanvas className="-z-10" />
-          <div className="container-site py-16 text-center sm:py-24">
+          <div className="container-site py-10 text-center sm:py-24">
             <h1 className="hero-in mx-auto max-w-4xl font-display text-4xl font-semibold leading-tight tracking-tight text-leaf-900 sm:text-5xl lg:text-6xl">
               {language === 'ur' ? 'جڑی بوٹیوں کا بلاگ' : 'Herbal Medicine Blog'}
             </h1>
-            <p className="hero-in mx-auto mt-6 max-w-[62ch] text-lg text-ink-soft sm:text-xl" style={{ '--d': '150ms' } as React.CSSProperties}>
+            <p className="hero-in mx-auto mt-4 max-w-[62ch] sm:mt-6 text-lg text-ink-soft sm:text-xl" style={{ '--d': '150ms' } as React.CSSProperties}>
               {language === 'ur' 
                 ? 'روایتی طب کی قدیم حکمت، قدرتی شفا، اور جڑی بوٹیوں کے علاج کو دریافت کریں۔ ماہرین کی بصیرت آپ کو صحت مند، قدرتی طرز زندگی اپنانے میں مدد کرے گی۔'
                 : 'Discover the ancient wisdom of traditional medicine, natural healing, and herbal remedies. Expert insights to help you embrace a healthier, more natural lifestyle.'
@@ -71,7 +71,7 @@ export default function BlogPage() {
           </div>
         </div>
 
-        <div className="container-site py-16 lg:py-20">
+        <div className="container-site py-10 sm:py-16 lg:py-20">
           {loading ? (
             <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3" aria-busy="true">
               {[1, 2, 3, 4, 5, 6].map((i) => (
@@ -116,13 +116,13 @@ export default function BlogPage() {
               <h2 className="font-display text-3xl font-semibold tracking-tight text-leaf-900 sm:text-4xl">
                 {language === 'ur' ? 'تازہ ترین مضامین' : 'Latest Articles'}
               </h2>
-              <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+              <div className="mt-6 grid grid-cols-1 gap-6 sm:mt-8 sm:gap-8 md:grid-cols-2 lg:grid-cols-3">
                 {posts.map((post) => (
                   <BlogCard key={post.id} post={post} language={language} />
                 ))}
               </div>
               {totalPages > 1 && (
-                <div className="mt-16">
+                <div className="mt-10 sm:mt-16">
                   <Pagination
                     currentPage={currentPage}
                     totalPages={totalPages}

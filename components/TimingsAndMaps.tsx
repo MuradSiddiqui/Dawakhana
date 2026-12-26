@@ -1,5 +1,6 @@
 'use client';
 import { useRef, useState } from 'react';
+import Image from 'next/image';
 import { Check, ExternalLink, Facebook, MapPin, Phone, Share2 } from 'lucide-react';
 import { branches, type Branch } from '../data/branches';
 import { branchPhotos } from '../data/photos';
@@ -23,7 +24,7 @@ function Hours({ branch, now }: { branch: Branch; now: Now | null }) {
 				const sessions = weeklySessions(branch, day);
 				const today = day === now?.weekday;
 				return (
-					<li key={day} aria-current={today ? 'date' : undefined} className={`flex items-center gap-4 rounded-xl px-3 py-2 ${today ? 'bg-leaf-100' : ''}`}>
+					<li key={day} aria-current={today ? 'date' : undefined} className={`flex items-center gap-4 rounded-xl px-3 py-1.5 sm:py-2 ${today ? 'bg-leaf-100' : ''}`}>
 						<span className={`w-16 flex-none ${sessions.length ? 'font-semibold text-leaf-900' : 'text-ink-soft'}`}>{t(`common.${DAY_KEYS[day]}`)}</span>
 						<span className="relative hidden h-2 flex-1 rounded-full bg-leaf-100 sm:block" aria-hidden="true" dir="ltr">
 							{sessions.map((s) => (
@@ -37,7 +38,7 @@ function Hours({ branch, now }: { branch: Branch; now: Now | null }) {
 						<span className="ms-auto w-44 flex-none text-end">
 							{sessions.length ? (
 								sessions.map((s) => (
-									<bdi key={s.start} dir="ltr" className="block whitespace-nowrap font-semibold tabular-nums text-leaf-900">{formatSession(s)}</bdi>
+									<bdi key={s.start} dir="ltr" className="block whitespace-nowrap font-semibold tabular-nums rtl:text-left text-leaf-900">{formatSession(s)}</bdi>
 								))
 							) : (
 								<span className="text-ink-soft">{t('common.closed')}</span>
@@ -86,12 +87,12 @@ function BranchPanel({ branch, active, now }: { branch: Branch; active: boolean;
 					<p className="mt-1 text-lg text-ink-soft">{t(`addresses.${branch.id}`)}</p>
 					<p className="mt-1 text-lg"><StatusLine branch={branch} now={now} /></p>
 				</div>
-				<div className="flex flex-wrap gap-2.5">
-					<a href={telUrl(branch.phone)} className="btn btn-dark" aria-label={`Call ${branch.city}`}>
+				<div className="grid w-full grid-cols-2 gap-2.5 [&>*]:px-4 sm:flex sm:[&>*]:px-6 sm:w-auto sm:flex-wrap">
+					<a href={telUrl(branch.phone)} className="btn btn-dark col-span-2" aria-label={`Call ${branch.city}`}>
 						<Phone className="h-5 w-5" aria-hidden="true" />
 						{t('branches.call')} <bdi dir="ltr">{branch.phone}</bdi>
 					</a>
-					<a href={branch.gmapUrl} target="_blank" rel="noopener noreferrer" className="btn btn-line">
+					<a href={branch.gmapUrl} target="_blank" rel="noopener noreferrer" className="btn btn-line col-span-2">
 						<MapPin className="h-5 w-5" aria-hidden="true" />
 						{t('branches.directions')}
 					</a>
@@ -110,7 +111,7 @@ function BranchPanel({ branch, active, now }: { branch: Branch; active: boolean;
 					<h4 className="font-display text-xl font-semibold text-leaf-900">{t('branches.openingHours')}</h4>
 					<Hours branch={branch} now={now} />
 				</div>
-				<div className="relative min-h-[22rem] overflow-clip rounded-2xl bg-leaf-100">
+				<div className="relative min-h-[19rem] sm:min-h-[22rem] overflow-clip rounded-2xl bg-leaf-100">
 					<iframe
 						// The Mirpurkhas entry has leftover iframe attributes after the address.
 						src={branch.gmapEmbedUrl.split('"')[0]}
@@ -137,7 +138,7 @@ function BranchPanel({ branch, active, now }: { branch: Branch; active: boolean;
 				{branchPhotos[branch.id].map((src) => (
 					<li key={src} className="flex-none snap-start">
 						<a href={encodeURI(src)} target="_blank" rel="noopener noreferrer" className="group block overflow-clip rounded-2xl">
-							<img src={src} alt={`Mufeed e aam Dawakhana ${branch.city}`} loading="lazy" className="h-56 w-auto max-w-[80vw] object-cover transition-transform duration-500 group-hover:scale-105 sm:h-64" />
+							<Image src={src} alt={`Mufeed e aam Dawakhana ${branch.city}`} width={384} height={384} className="h-56 w-auto max-w-[80vw] object-cover transition-transform duration-500 group-hover:scale-105 sm:h-64" />
 						</a>
 					</li>
 				))}

@@ -87,6 +87,10 @@ p {
 		transition: background-color .25s, color .25s, border-color .25s, box-shadow .25s, transform .25s var(--ease);
 	}
 
+	.btn > svg {
+		flex: none;
+	}
+
 	.btn:active {
 		transform: scale(.97);
 	}
@@ -312,6 +316,7 @@ p {
 
 .article-body {
 	white-space: pre-wrap;
+	overflow-wrap: anywhere;
 	font-size: 1.125rem;
 	line-height: 1.85;
 }

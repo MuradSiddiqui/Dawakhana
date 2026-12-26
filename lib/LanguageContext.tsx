@@ -39,9 +39,10 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     };
 
     // Cross-fade the whole page where the browser supports it.
-    const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => { ready: Promise<void> } };
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (doc.startViewTransition && !reduced) doc.startViewTransition(apply);
+    // The browser may skip the fade (for example in a background tab); the language still changes.
+    if (doc.startViewTransition && !reduced) doc.startViewTransition(apply).ready.catch(() => {});
     else apply();
   };
 

@@ -1,6 +1,6 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
+import ArticleImage from './ArticleImage';
 import type { BlogPost } from '../lib/notion';
 
 interface BlogCardProps {
@@ -29,10 +29,11 @@ export default function BlogCard({ post, language }: BlogCardProps) {
     <article className="reveal group relative flex h-full flex-col overflow-clip rounded-3xl bg-white shadow-card transition-shadow duration-500 hover:shadow-lift">
       {post.featuredImage && (
         <div className="relative aspect-[6/5] overflow-clip bg-leaf-100">
-          <Image
-            src={post.featuredImage}
+          <ArticleImage
+            post={post}
             alt={title}
             fill
+            sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
             className="object-cover transition-transform duration-700 group-hover:scale-105"
           />
           {availableLanguages.length > 1 && (
@@ -51,7 +52,7 @@ export default function BlogCard({ post, language }: BlogCardProps) {
         </div>
       )}
 
-      <div className="flex flex-1 flex-col p-6 sm:p-7">
+      <div className="flex flex-1 flex-col p-5 sm:p-7">
         <p className="flex flex-wrap gap-x-4 text-ink-soft">
           <span>{publishDate}</span>
           {tags.length > 0 && <span className="font-semibold text-leaf-600">{tags[0]}</span>}

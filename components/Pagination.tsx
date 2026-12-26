@@ -13,7 +13,7 @@ export default function Pagination({ currentPage, totalPages, onPageChange, lang
   if (totalPages <= 1) return null;
 
   const getVisiblePages = () => {
-    const delta = 2; // Number of pages to show on each side of current page
+    const delta = 1; // Number of pages to show on each side of current page
     const range = [];
     const rangeWithDots = [];
 
@@ -40,13 +40,13 @@ export default function Pagination({ currentPage, totalPages, onPageChange, lang
 
   const visiblePages = getVisiblePages();
 
-  const step = 'inline-flex h-12 items-center gap-2 rounded-full px-4 font-semibold text-leaf-800 transition-colors hover:bg-leaf-100 disabled:pointer-events-none disabled:opacity-40';
+  const step = 'inline-flex h-12 items-center gap-2 rounded-full px-3 font-semibold text-leaf-800 transition-colors hover:bg-leaf-100 disabled:pointer-events-none disabled:opacity-40';
 
   return (
-    <nav aria-label={isRTL ? 'صفحات' : 'Pages'} className="flex flex-wrap items-center justify-center gap-1">
+    <nav aria-label={isRTL ? 'صفحات' : 'Pages'} className="flex flex-wrap items-center justify-center gap-0.5 sm:gap-1">
       <button onClick={() => onPageChange(currentPage - 1)} disabled={currentPage === 1} className={step}>
         <ChevronLeft className="h-5 w-5 rtl:-scale-x-100" aria-hidden="true" />
-        {isRTL ? 'پچھلا' : 'Previous'}
+        <span className="sr-only sm:not-sr-only">{isRTL ? 'پچھلا' : 'Previous'}</span>
       </button>
 
       {visiblePages.map((page, index) =>
@@ -57,7 +57,7 @@ export default function Pagination({ currentPage, totalPages, onPageChange, lang
             key={index}
             onClick={() => onPageChange(page as number)}
             aria-current={currentPage === page ? 'page' : undefined}
-            className="h-12 w-12 rounded-full font-semibold text-leaf-800 transition-colors hover:bg-leaf-100 aria-[current]:bg-leaf-800 aria-[current]:text-white"
+            className="h-12 w-11 rounded-full sm:w-12 font-semibold text-leaf-800 transition-colors hover:bg-leaf-100 aria-[current]:bg-leaf-800 aria-[current]:text-white"
           >
             {page}
           </button>
@@ -65,7 +65,7 @@ export default function Pagination({ currentPage, totalPages, onPageChange, lang
       )}
 
       <button onClick={() => onPageChange(currentPage + 1)} disabled={currentPage === totalPages} className={step}>
-        {isRTL ? 'اگلا' : 'Next'}
+        <span className="sr-only sm:not-sr-only">{isRTL ? 'اگلا' : 'Next'}</span>
         <ChevronRight className="h-5 w-5 rtl:-scale-x-100" aria-hidden="true" />
       </button>
     </nav>

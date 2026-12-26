@@ -1,20 +1,21 @@
 import type { MetadataRoute } from 'next';
-import { getBlogPosts } from '../lib/notion';
+import { getAvailableLanguages, getBlogPosts } from '../lib/notion';
+import { articlePath, siteUrl } from '../lib/site';
 
 export const dynamic = 'force-dynamic';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-	const base = 'https://dawakhanaa.pk';
+	const base = siteUrl;
 	const lastModified = new Date();
 
 	// Get blog posts
 	const blogPosts = await getBlogPosts();
-	const blogUrls = blogPosts.filter((post) => post.slug.en || post.slug.ur).map((post) => ({
-		url: base + `/blog/${encodeURIComponent(post.slug.en || post.slug.ur)}`,
+	const blogUrls = blogPosts.filter((post) => post.slug.en || post.slug.ur).flatMap((post) => getAvailableLanguages(post).map((language) => ({
+		url: base + articlePath(post, language),
 		lastModified: new Date(post.updatedAt),
 		changeFrequency: 'weekly' as const,
 		priority: 0.8,
-	}));
+	})));
 
 	return [
 		{ 

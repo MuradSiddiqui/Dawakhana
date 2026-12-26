@@ -1,8 +1,9 @@
 'use client';
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { ALargeSmall, CalendarDays, Menu, X } from 'lucide-react';
-import LanguageSwitcher from './LanguageSwitcher';
+import LanguageSwitcher, { LanguageButton } from './LanguageSwitcher';
 import ClosureNotice from './ClosureNotice';
 import { useLanguage } from '../lib/LanguageContext';
 
@@ -90,9 +91,9 @@ export default function Header() {
 			</a>
 			<ClosureNotice />
 			<header className={`sticky top-0 z-50 transition-[background-color,box-shadow] duration-300 ${scrolled || open ? 'bg-white/95 shadow-card backdrop-blur-md' : 'bg-white'}`}>
-				<div className="container-site flex h-20 items-center justify-between gap-4">
+				<div className="container-site flex h-20 items-center justify-between gap-3 sm:gap-4">
 					<a href="/" className="flex min-w-0 items-center gap-2.5">
-						<img src="/logo.png" alt="" width={500} height={500} className="h-16 w-10 flex-none object-cover" />
+						<Image src="/logo.png" alt="" width={64} height={64} priority className="h-16 w-10 flex-none object-cover" />
 						<span className="font-display text-base font-semibold leading-tight text-leaf-900 sm:text-lg">{t('tools.brand')}</span>
 					</a>
 
@@ -113,6 +114,7 @@ export default function Header() {
 					<div className="flex flex-none items-center gap-1.5 sm:gap-3">
 						<span className="hidden sm:block"><TextSizeButton /></span>
 						<span className="hidden sm:block"><LanguageSwitcher /></span>
+						<span className="sm:hidden"><LanguageButton /></span>
 						<a href="/#visit" className="btn btn-dark hidden whitespace-nowrap md:inline-flex">
 							<CalendarDays className="h-5 w-5" aria-hidden="true" />
 							{t('planner.nav')}

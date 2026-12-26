@@ -3,6 +3,7 @@ import './globals.css';
 import { LanguageProvider } from '../lib/LanguageContext';
 import { BranchProvider } from '../lib/BranchContext';
 import localFont from 'next/font/local';
+import { siteUrl } from '../lib/site';
 import StructuredData from '../components/StructuredData';
 import { Analytics } from '@vercel/analytics/next';
 
@@ -12,8 +13,6 @@ const hanken = localFont({ src: './fonts/hanken-grotesk-latin.woff2', weight: '4
 // Naskh face for the Quranic verse.
 const amiri = localFont({ src: './fonts/amiri-arabic-bold.woff2', weight: '700', display: 'swap', variable: '--font-quran', adjustFontFallback: false });
 const notoNastaliqUrdu = localFont({ src: './fonts/noto-nastaliq-urdu-arabic.woff2', weight: '400 700', display: 'swap', variable: '--font-urdu', adjustFontFallback: false });
-
-const siteUrl = 'https://dawakhanaa.pk';
 
 export const metadata: Metadata = {
 	title: {

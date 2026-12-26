@@ -1,7 +1,10 @@
 import type { Metadata } from 'next';
 
 export const blogMetadata: Metadata = {
-  title: 'Herbal Medicine Blog | Mufeed e aam Dawakhana - جڑی بوٹیوں کا بلاگ',
+  title: {
+    absolute: 'Herbal Medicine Blog | Mufeed e aam Dawakhana - جڑی بوٹیوں کا بلاگ',
+    template: '%s | Mufeed e aam Dawakhana',
+  },
   description: 'Discover traditional herbal medicine, natural healing remedies, and expert insights on herbal treatments. جڑی بوٹیوں کی دوائی، روایتی ادویات اور قدرتی شفا کے بارے میں مکمل معلومات۔',
   keywords: [
     'herbal medicine blog',
