@@ -66,7 +66,7 @@ export default function StructuredData() {
 					"addressRegion": "Sindh",
 					"addressCountry": "PK"
 				},
-				"telephone": "+92-22-785888",
+				"telephone": "+92-22-2785888",
 				"url": "https://dawakhanaa.pk/#hyderabad",
 				"geo": {
 					"@type": "GeoCoordinates",

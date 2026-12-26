@@ -39,7 +39,7 @@ export const branches: Branch[] = [
 		id: 'hyderabad',
 		city: 'Hyderabad',
 		address: 'Hyderabad, Pakistan',
-		phone: '022 785888',
+		phone: '022 2785888',
 		hours: [
 			{ day: 'Mon', open: 'Closed', close: 'Closed' },
 			{ day: 'Tue', open: '11:00 AM – 2:00 PM, 5:00 PM – 10:00 PM', close: '' as unknown as string },
