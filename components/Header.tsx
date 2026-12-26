@@ -1,87 +1,155 @@
-"use client";
-import { useState, useEffect } from 'react';
-import NavLink from './NavLink';
+'use client';
+import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
+import { ALargeSmall, CalendarDays, Menu, X } from 'lucide-react';
 import LanguageSwitcher from './LanguageSwitcher';
+import ClosureNotice from './ClosureNotice';
 import { useLanguage } from '../lib/LanguageContext';
 
-export default function Header() {
-	const [open, setOpen] = useState(false);
-	const [scrolled, setScrolled] = useState(false);
-	const { t, isRTL } = useLanguage();
+const links = [
+	{ id: 'about', href: '/#about', label: 'nav.about' },
+	{ id: 'branches', href: '/#branches', label: 'nav.branches' },
+	{ id: 'timings-maps', href: '/#timings-maps', label: 'nav.timings' },
+	{ id: 'blog', href: '/blog', label: 'nav.blog' },
+	{ id: 'contact', href: '/#contact', label: 'nav.contact' },
+];
+
+function TextSizeButton() {
+	const { t } = useLanguage();
+	const [large, setLarge] = useState(false);
 
 	useEffect(() => {
-		const handleScroll = () => {
-			setScrolled(window.scrollY > 50);
-		};
-		window.addEventListener('scroll', handleScroll);
-		return () => window.removeEventListener('scroll', handleScroll);
+		if (localStorage.getItem('textSize') === 'large') setLarge(true);
 	}, []);
 
+	useEffect(() => {
+		if (large) document.documentElement.dataset.text = 'large';
+		else delete document.documentElement.dataset.text;
+	}, [large]);
+
 	return (
-		<header className={`sticky top-0 z-50 transition-all duration-300 ${
-			scrolled 
-				? 'bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-xl' 
-				: 'bg-white/80 backdrop-blur-sm border-b border-gray-100 shadow-lg'
-		}`} dir={isRTL ? 'rtl' : 'ltr'}>
-			<div className={`container-site flex items-center justify-between h-20 ${isRTL ? 'flex-row-reverse' : ''}`}>
-				<a href="/" className={`flex items-center gap-3 group cursor-pointer ${isRTL ? 'flex-row-reverse' : ''}`}>
-					<div className="relative">
-						<img src="/logo.png" alt="Mufeed e aam Dawakhana" className="h-11 w-11 rounded-xl group-hover:shadow-xl transition-all duration-300" />
-						<div className="absolute -inset-1 bg-gradient-to-r from-rose-400 to-rose-600 rounded-xl blur opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
-					</div>
-					<span className="text-base sm:text-lg font-semibold text-gray-800 group-hover:text-rose-700 transition-colors duration-300">
-						Mufeed e aam Dawakhana
-					</span>
-				</a>
-                        <nav className={`hidden md:flex items-center gap-2 ${isRTL ? 'flex-row-reverse' : ''}`}>
-                            <NavLink href="#about">{t('nav.about')}</NavLink>
-                            <NavLink href="#branches">{t('nav.branches')}</NavLink>
-                            <NavLink href="#timings-maps">{t('nav.timings')}</NavLink>
-                            <NavLink href="/blog">{t('nav.blog')}</NavLink>
-                            <NavLink href="#contact">{t('nav.contact')}</NavLink>
-                            <LanguageSwitcher />
-                        </nav>
-				<button
-					className={`md:hidden inline-flex items-center justify-center rounded-xl border-2 px-4 py-2 transition-all duration-300 ${
-						open 
-							? 'border-rose-300 bg-rose-50 text-rose-700' 
-							: 'border-gray-300 text-gray-700 hover:bg-gray-50 hover:border-gray-400'
-					}`}
-					aria-label="Toggle menu"
-					onClick={() => setOpen(v => !v)}
-				>
-					<svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-						{open ? (
-							<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-						) : (
-							<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-						)}
-					</svg>
-				</button>
-			</div>
-			<div className={`md:hidden transition-all duration-300 ${
-				open ? 'max-h-[700px] opacity-100 pointer-events-auto' : 'max-h-0 opacity-0 overflow-hidden pointer-events-none'
-			}`}>
-				<div className="border-t border-gray-200 bg-white/95 backdrop-blur-md shadow-lg">
-                        <div className="container-site py-6 flex flex-col gap-4">
-                            <NavLink href="#about" onClick={() => setOpen(false)}>{t('nav.about')}</NavLink>
-                            <NavLink href="#branches" onClick={() => setOpen(false)}>{t('nav.branches')}</NavLink>
-                            <NavLink href="#timings-maps" onClick={() => setOpen(false)}>{t('nav.timings')}</NavLink>
-                            <NavLink href="/blog" onClick={() => setOpen(false)}>{t('nav.blog')}</NavLink>
-                            <NavLink href="#contact" onClick={() => setOpen(false)}>{t('nav.contact')}</NavLink>
-                            
-                            {/* Language Switcher Section */}
-                            <div className="pt-4 border-t border-gray-200 pb-4">
-                                <div className={`flex items-center ${isRTL ? 'justify-start' : 'justify-between'} mb-3`}>
-                                    <span className="text-sm font-medium text-gray-600">{isRTL ? 'زبان' : 'Language'}</span>
-                                </div>
-                                <div className="relative z-50">
-                                    <LanguageSwitcher onLanguageChange={() => setOpen(false)} />
-                                </div>
-                            </div>
-                        </div>
-				</div>
-			</div>
-		</header>
+		<button
+			type="button"
+			aria-pressed={large}
+			aria-label={t('tools.largerText')}
+			title={t('tools.largerText')}
+			onClick={() => {
+				localStorage.setItem('textSize', large ? 'normal' : 'large');
+				setLarge(!large);
+			}}
+			className={`grid h-11 w-11 place-items-center rounded-full transition-colors ${large ? 'bg-leaf-800 text-white' : 'text-leaf-800 hover:bg-leaf-100'}`}
+		>
+			<ALargeSmall className="h-6 w-6" aria-hidden="true" />
+		</button>
 	);
-} 
+}
+
+export default function Header() {
+	const { t } = useLanguage();
+	const pathname = usePathname();
+	const [open, setOpen] = useState(false);
+	const [active, setActive] = useState('');
+	const [scrolled, setScrolled] = useState(false);
+
+	useEffect(() => {
+		const onScroll = () => setScrolled(window.scrollY > 8);
+		onScroll();
+		window.addEventListener('scroll', onScroll, { passive: true });
+		return () => window.removeEventListener('scroll', onScroll);
+	}, []);
+
+	// Mark the section being read.
+	useEffect(() => {
+		if (pathname !== '/') {
+			setActive(pathname.startsWith('/blog') ? 'blog' : '');
+			return;
+		}
+		const observer = new IntersectionObserver(
+			(entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+			{ rootMargin: '-40% 0px -55% 0px' },
+		);
+		document.querySelectorAll('main > section[id]').forEach((s) => observer.observe(s));
+		return () => observer.disconnect();
+	}, [pathname]);
+
+	useEffect(() => {
+		if (!open) return;
+		const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+		document.body.style.overflow = 'hidden';
+		window.addEventListener('keydown', onKey);
+		return () => {
+			document.body.style.overflow = '';
+			window.removeEventListener('keydown', onKey);
+		};
+	}, [open]);
+
+	return (
+		<>
+			<a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-5 focus:py-3">
+				{t('tools.skip')}
+			</a>
+			<ClosureNotice />
+			<header className={`sticky top-0 z-50 transition-[background-color,box-shadow] duration-300 ${scrolled || open ? 'bg-white/95 shadow-card backdrop-blur-md' : 'bg-white'}`}>
+				<div className="container-site flex h-20 items-center justify-between gap-4">
+					<a href="/" className="flex min-w-0 items-center gap-2.5">
+						<img src="/logo.png" alt="" width={500} height={500} className="h-16 w-10 flex-none object-cover" />
+						<span className="font-display text-base font-semibold leading-tight text-leaf-900 sm:text-lg">{t('tools.brand')}</span>
+					</a>
+
+					<nav aria-label={t('tools.menu')} className="hidden items-center gap-1 xl:flex">
+						{links.map((link) => (
+							<a
+								key={link.id}
+								href={link.href}
+								aria-current={active === link.id ? 'true' : undefined}
+								className="group relative whitespace-nowrap px-3 py-2 font-medium text-ink-soft transition-colors hover:text-leaf-900 aria-[current]:text-leaf-900"
+							>
+								{t(link.label)}
+								<span className="absolute inset-x-3 bottom-0 h-0.5 origin-center scale-x-0 rounded-full bg-crimson-600 transition-transform duration-300 group-aria-[current]:scale-x-100" />
+							</a>
+						))}
+					</nav>
+
+					<div className="flex flex-none items-center gap-1.5 sm:gap-3">
+						<span className="hidden sm:block"><TextSizeButton /></span>
+						<span className="hidden sm:block"><LanguageSwitcher /></span>
+						<a href="/#visit" className="btn btn-dark hidden whitespace-nowrap md:inline-flex">
+							<CalendarDays className="h-5 w-5" aria-hidden="true" />
+							{t('planner.nav')}
+						</a>
+						<button
+							type="button"
+							aria-expanded={open}
+							aria-controls="mobile-menu"
+							aria-label={open ? t('tools.close') : t('tools.menu')}
+							onClick={() => setOpen(!open)}
+							className="grid h-12 w-12 place-items-center rounded-full bg-leaf-100 text-leaf-900 xl:hidden"
+						>
+							{open ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
+						</button>
+					</div>
+				</div>
+
+				{open && (
+					<div id="mobile-menu" className="panel-in absolute inset-x-0 top-full h-[calc(100dvh-5rem)] overflow-y-auto bg-white xl:hidden">
+						<nav aria-label={t('tools.menu')} className="container-site flex flex-col py-4">
+							{links.map((link) => (
+								<a key={link.id} href={link.href} onClick={() => setOpen(false)} className="border-b border-leaf-100 py-4 font-display text-2xl font-medium text-leaf-900">
+									{t(link.label)}
+								</a>
+							))}
+							<a href="/#visit" onClick={() => setOpen(false)} className="btn btn-primary mt-6">
+								<CalendarDays className="h-5 w-5" aria-hidden="true" />
+								{t('planner.nav')}
+							</a>
+							<div className="mt-6 flex items-center justify-between sm:hidden">
+								<LanguageSwitcher />
+								<TextSizeButton />
+							</div>
+						</nav>
+					</div>
+				)}
+			</header>
+		</>
+	);
+}

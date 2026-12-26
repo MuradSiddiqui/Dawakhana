@@ -1,88 +1,71 @@
 'use client';
-import React from 'react';
-import { MapPin, Phone, Mail, Heart } from 'lucide-react';
+import { Mail, MapPin, Phone } from 'lucide-react';
+import { branches } from '../data/branches';
+import { useBranch } from '../lib/BranchContext';
 import { useLanguage } from '../lib/LanguageContext';
+import { telUrl } from '../lib/whatsapp';
 
 export default function Footer() {
 	const { t, isRTL } = useLanguage();
-	
+	const { select } = useBranch();
+	const links = [
+		['/#about', 'nav.about'],
+		['/#branches', 'nav.branches'],
+		['/#timings-maps', 'nav.timings'],
+		['/#visit', 'planner.nav'],
+		['/blog', 'nav.blog'],
+		['/#contact', 'nav.contact'],
+	];
+
 	return (
-		<footer className="mt-24 border-t-2 border-gray-200 bg-gradient-to-br from-gray-50 via-white to-rose-50 relative overflow-hidden" dir={isRTL ? 'rtl' : 'ltr'}>
-			
-			<div className="absolute inset-0 opacity-5">
-				<div className="absolute top-10 right-10 w-32 h-32 bg-rose-200 rounded-full blur-3xl"></div>
-				<div className="absolute bottom-10 left-10 w-40 h-40 bg-rose-100 rounded-full blur-3xl"></div>
-			</div>
-			
-			<div className="container-site py-16 relative z-10">
-			
-				<div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 mb-12">
-					
-					{/* Company Info - Column 1 */}
-					<div className={`text-center md:text-left ${isRTL ? 'md:order-3' : ''}`}>
-						<div className="flex items-center justify-center md:justify-start gap-4 mb-6">
-							<img src="/logo.png" alt="Mufeed e aam Dawakhana" className="h-12 w-12 sm:h-16 sm:w-16 rounded-xl" />
-							<div>
-								<h3 className="text-xl sm:text-2xl font-bold text-gray-900">Mufeed e aam</h3>
-								<p className="text-lg font-semibold text-rose-700">Dawakhana</p>
-							</div>
+		<footer className="bg-leaf-950 pb-28 pt-16 text-leaf-100 md:pb-10 lg:pt-20">
+			<div className="container-site">
+				<div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.5fr_.8fr_1fr_1fr]">
+					<div>
+						<div className="flex items-center gap-4">
+							<span className="grid h-20 w-20 flex-none place-items-center rounded-2xl bg-white">
+								<img src="/logo.png" alt="" width={500} height={500} loading="lazy" className="h-[4.5rem] w-12 object-cover" />
+							</span>
+							<p className="font-display text-2xl font-semibold leading-tight text-white">{t('tools.brand')}</p>
 						</div>
-						<p className="text-gray-600 leading-relaxed mb-6 text-sm sm:text-base">
-							{t('footer.description')}
-						</p>
+						<p className="mt-6 max-w-[42ch]">{t('footer.description')}</p>
 					</div>
-					
-					{/* Quick Links - Column 2 */}
-					<div className={`text-center md:text-left ${isRTL ? 'md:order-2' : ''}`}>
-						<h4 className="text-lg sm:text-xl font-bold text-gray-900 mb-4 sm:mb-6">{t('footer.quickLinks')}</h4>
-						<nav className="flex flex-col gap-3 sm:gap-4 items-center md:items-start">
-							<a href="#about" className={`text-gray-600 hover:text-rose-700 font-medium transition-colors duration-300 transform text-sm sm:text-base ${isRTL ? 'hover:-translate-x-1' : 'hover:translate-x-1'}`}>
-								{t('nav.about')}
-							</a>
-							<a href="#branches" className={`text-gray-600 hover:text-rose-700 font-medium transition-colors duration-300 transform text-sm sm:text-base ${isRTL ? 'hover:-translate-x-1' : 'hover:translate-x-1'}`}>
-								{t('nav.branches')}
-							</a>
-							<a href="#timings-maps" className={`text-gray-600 hover:text-rose-700 font-medium transition-colors duration-300 transform text-sm sm:text-base ${isRTL ? 'hover:-translate-x-1' : 'hover:translate-x-1'}`}>
-								{t('nav.timings')}
-							</a>
-							<a href="/blog" className={`text-gray-600 hover:text-rose-700 font-medium transition-colors duration-300 transform text-sm sm:text-base ${isRTL ? 'hover:-translate-x-1' : 'hover:translate-x-1'}`}>
-								{t('nav.blog')}
-							</a>
-							<a href="#contact" className={`text-gray-600 hover:text-rose-700 font-medium transition-colors duration-300 transform text-sm sm:text-base ${isRTL ? 'hover:-translate-x-1' : 'hover:translate-x-1'}`}>
-								{t('nav.contact')}
-							</a>
-						</nav>
+
+					<nav aria-label={t('footer.quickLinks')}>
+						<h3 className="font-display text-lg font-semibold text-white">{t('footer.quickLinks')}</h3>
+						<ul className="mt-4 space-y-2.5">
+							{links.map(([href, label]) => (
+								<li key={href}><a href={href} className="underline-offset-4 hover:text-white hover:underline">{t(label)}</a></li>
+							))}
+						</ul>
+					</nav>
+
+					<div>
+						<h3 className="font-display text-lg font-semibold text-white">{t('nav.branches')}</h3>
+						<ul className="mt-4 space-y-2.5">
+							{branches.map((b) => (
+								<li key={b.id} className="flex flex-wrap gap-x-3">
+									<a href={`/#${b.id}`} onClick={() => select(b.id)} className="underline-offset-4 hover:text-white hover:underline">{t(`cities.${b.id}`)}</a>
+									<a href={telUrl(b.phone)} dir="ltr" className="tabular-nums text-leaf-300 hover:text-white">{b.phone}</a>
+								</li>
+							))}
+						</ul>
 					</div>
-					
-					{/* Contact - Column 3 */}
-					<div className={`text-center md:text-left ${isRTL ? 'md:order-1' : ''}`}>
-						<h4 className="text-lg sm:text-xl font-bold text-gray-900 mb-4 sm:mb-6">{t('footer.getInTouch')}</h4>
-						<div className="space-y-3 sm:space-y-4">
-							<div className="flex items-center justify-center md:justify-start gap-3 text-gray-600">
-								<MapPin className="h-4 w-4 sm:h-5 sm:w-5 text-rose-600 flex-shrink-0" />
-								<span className="text-xs sm:text-sm">{isRTL ? 'سندھ، پاکستان' : 'Sindh, Pakistan'}</span>
-							</div>
-							<div className="flex items-center justify-center md:justify-start gap-3 text-gray-600">
-								<Phone className="h-4 w-4 sm:h-5 sm:w-5 text-rose-600 flex-shrink-0" />
-								<span className="text-xs sm:text-sm">{t('footer.multipleLocations')}</span>
-							</div>
-							<div className="flex items-center justify-center md:justify-start gap-3 text-gray-600">
-								<Mail className="h-4 w-4 sm:h-5 sm:w-5 text-rose-600 flex-shrink-0" />
-								<span className="text-xs sm:text-sm">{t('footer.contactBranches')}</span>
-							</div>
-						</div>
+
+					<div>
+						<h3 className="font-display text-lg font-semibold text-white">{t('footer.getInTouch')}</h3>
+						<ul className="mt-4 space-y-2.5">
+							<li className="flex items-center gap-3"><MapPin className="h-5 w-5 flex-none text-leaf-400" aria-hidden="true" />{isRTL ? 'سندھ، پاکستان' : 'Sindh, Pakistan'}</li>
+							<li className="flex items-center gap-3"><Phone className="h-5 w-5 flex-none text-leaf-400" aria-hidden="true" />{t('footer.multipleLocations')}</li>
+							<li className="flex items-center gap-3"><Mail className="h-5 w-5 flex-none text-leaf-400" aria-hidden="true" />{t('footer.contactBranches')}</li>
+						</ul>
 					</div>
 				</div>
-				
-				
-				<div className="border-t border-gray-200 pt-6 sm:pt-8">
-					<div className="text-center">
-						<p className="text-xs sm:text-sm text-gray-600 font-medium">
-							© {new Date().getFullYear()} Mufeed e aam Dawakhana. {t('All rights reserved')}
-						</p>
-					</div>
-				</div>
+
+				<p className="mt-14 border-t border-white/10 pt-6 text-sm">
+					© {new Date().getFullYear()} {t('tools.brand')}{isRTL ? '۔' : '.'} {t('footer.allRightsReserved')}
+				</p>
 			</div>
 		</footer>
 	);
-} 
+}

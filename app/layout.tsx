@@ -1,24 +1,17 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { LanguageProvider } from '../lib/LanguageContext';
-import { Inter, Noto_Nastaliq_Urdu } from 'next/font/google';
+import { BranchProvider } from '../lib/BranchContext';
+import localFont from 'next/font/local';
 import StructuredData from '../components/StructuredData';
 import { Analytics } from '@vercel/analytics/next';
 
-const inter = Inter({
-	subsets: ['latin'],
-	display: 'swap',
-	variable: '--font-inter',
-});
-
-const notoNastaliqUrdu = Noto_Nastaliq_Urdu({
-	subsets: ['arabic'],
-	weight: ['400', '500', '600', '700'],
-	display: 'swap',
-	variable: '--font-urdu',
-	preload: true,
-	adjustFontFallback: true,
-});
+// Fonts are stored in the project (all under the SIL Open Font License), so builds never wait on Google Fonts.
+const alexandria = localFont({ src: './fonts/alexandria-latin.woff2', weight: '400 700', display: 'swap', variable: '--font-alexandria' });
+const hanken = localFont({ src: './fonts/hanken-grotesk-latin.woff2', weight: '400 700', display: 'swap', variable: '--font-hanken' });
+// Naskh face for the Quranic verse.
+const amiri = localFont({ src: './fonts/amiri-arabic-bold.woff2', weight: '700', display: 'swap', variable: '--font-quran', adjustFontFallback: false });
+const notoNastaliqUrdu = localFont({ src: './fonts/noto-nastaliq-urdu-arabic.woff2', weight: '400 700', display: 'swap', variable: '--font-urdu', adjustFontFallback: false });
 
 const siteUrl = 'https://dawakhanaa.pk';
 
@@ -124,7 +117,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
 	return (
-		<html lang="en" className={`${inter.variable} ${notoNastaliqUrdu.variable}`}>
+		<html lang="en" className={`${alexandria.variable} ${hanken.variable} ${amiri.variable} ${notoNastaliqUrdu.variable}`} suppressHydrationWarning>
 			<head>
 				<StructuredData />
 				<link rel="icon" href="/favicon.ico" sizes="any" />
@@ -132,14 +125,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 				<link rel="shortcut icon" href="/favicon.ico" />
 				<link rel="apple-touch-icon" href="/android-chrome-192x192.png" />
 				<link rel="manifest" href="/site.webmanifest" />
-				<meta name="theme-color" content="#e11d48" />
-				<meta name="msapplication-TileColor" content="#e11d48" />
+				<meta name="theme-color" content="#0f472c" />
+				<meta name="msapplication-TileColor" content="#0f472c" />
 				<meta name="geo.region" content="PK-SD" />
 				<meta name="geo.placename" content="Sindh, Pakistan" />
 			</head>
-			<body className={inter.className} suppressHydrationWarning>
+			<body suppressHydrationWarning>
 				<LanguageProvider>
-					{children}
+					<BranchProvider>{children}</BranchProvider>
 				</LanguageProvider>
 				<Analytics />
 			</body>

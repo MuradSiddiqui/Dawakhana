@@ -40,59 +40,34 @@ export default function Pagination({ currentPage, totalPages, onPageChange, lang
 
   const visiblePages = getVisiblePages();
 
+  const step = 'inline-flex h-12 items-center gap-2 rounded-full px-4 font-semibold text-leaf-800 transition-colors hover:bg-leaf-100 disabled:pointer-events-none disabled:opacity-40';
+
   return (
-    <div className={`flex items-center justify-center gap-2 ${isRTL ? 'flex-row-reverse' : ''}`}>
-      {/* Previous Button */}
-      <button
-        onClick={() => onPageChange(currentPage - 1)}
-        disabled={currentPage === 1}
-        className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
-          currentPage === 1
-            ? 'text-gray-400 cursor-not-allowed'
-            : 'text-gray-600 hover:text-rose-600 hover:bg-rose-50'
-        } ${isRTL ? 'flex-row-reverse' : ''}`}
-      >
-        <ChevronLeft className={`w-4 h-4 ${isRTL ? 'rotate-180' : ''}`} />
-        <span>{language === 'ur' ? 'پچھلا' : 'Previous'}</span>
+    <nav aria-label={isRTL ? 'صفحات' : 'Pages'} className="flex flex-wrap items-center justify-center gap-1">
+      <button onClick={() => onPageChange(currentPage - 1)} disabled={currentPage === 1} className={step}>
+        <ChevronLeft className="h-5 w-5 rtl:-scale-x-100" aria-hidden="true" />
+        {isRTL ? 'پچھلا' : 'Previous'}
       </button>
 
-      {/* Page Numbers */}
-      <div className="flex items-center gap-1">
-        {visiblePages.map((page, index) => (
-          <div key={index}>
-            {page === '...' ? (
-              <div className="flex items-center justify-center w-8 h-8">
-                <MoreHorizontal className="w-4 h-4 text-gray-400" />
-              </div>
-            ) : (
-              <button
-                onClick={() => onPageChange(page as number)}
-                className={`flex items-center justify-center w-8 h-8 rounded-lg text-sm font-medium transition-all duration-200 ${
-                  currentPage === page
-                    ? 'bg-rose-600 text-white'
-                    : 'text-gray-600 hover:text-rose-600 hover:bg-rose-50'
-                }`}
-              >
-                {page}
-              </button>
-            )}
-          </div>
-        ))}
-      </div>
+      {visiblePages.map((page, index) =>
+        page === '...' ? (
+          <MoreHorizontal key={index} className="h-5 w-5 text-ink-soft" aria-hidden="true" />
+        ) : (
+          <button
+            key={index}
+            onClick={() => onPageChange(page as number)}
+            aria-current={currentPage === page ? 'page' : undefined}
+            className="h-12 w-12 rounded-full font-semibold text-leaf-800 transition-colors hover:bg-leaf-100 aria-[current]:bg-leaf-800 aria-[current]:text-white"
+          >
+            {page}
+          </button>
+        )
+      )}
 
-      {/* Next Button */}
-      <button
-        onClick={() => onPageChange(currentPage + 1)}
-        disabled={currentPage === totalPages}
-        className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
-          currentPage === totalPages
-            ? 'text-gray-400 cursor-not-allowed'
-            : 'text-gray-600 hover:text-rose-600 hover:bg-rose-50'
-        } ${isRTL ? 'flex-row-reverse' : ''}`}
-      >
-        <span>{language === 'ur' ? 'اگلا' : 'Next'}</span>
-        <ChevronRight className={`w-4 h-4 ${isRTL ? 'rotate-180' : ''}`} />
+      <button onClick={() => onPageChange(currentPage + 1)} disabled={currentPage === totalPages} className={step}>
+        {isRTL ? 'اگلا' : 'Next'}
+        <ChevronRight className="h-5 w-5 rtl:-scale-x-100" aria-hidden="true" />
       </button>
-    </div>
+    </nav>
   );
 }

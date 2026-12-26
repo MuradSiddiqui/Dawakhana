@@ -1,41 +1,25 @@
 'use client';
 import React, { useState } from 'react';
-import { Phone, Mail, MapPin, User, Clock, Building, MessageCircle, Send, CheckCircle, AlertCircle, Facebook } from 'lucide-react';
+import { AlertCircle, CheckCircle, Facebook, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
 import { contact } from '../data/contact';
 import { useLanguage } from '../lib/LanguageContext';
+import { telUrl, whatsappChatUrl, whatsappUrl } from '../lib/whatsapp';
+
+const empty = { name: '', email: '', phone: '', subject: '', message: '' };
 
 export default function Contact() {
 	const { t, isRTL } = useLanguage();
-	const [formData, setFormData] = useState({
-		name: '',
-		email: '',
-		phone: '',
-		subject: '',
-		message: ''
-	});
-	const [isSubmitting, setIsSubmitting] = useState(false);
+	const [formData, setFormData] = useState(empty);
 	const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
-
-	const raw = contact.mainPhone.replace(/[^0-9]/g, '');
-	const wa = raw.startsWith('0') ? `92${raw.slice(1)}` : (raw.startsWith('92') ? raw : `92${raw}`);
-	const waLink = `https://wa.me/${wa}?text=${encodeURIComponent('Assalamualaikum, May i call you on whatsaap?')}`;
 
 	const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
 		const { name, value } = e.target;
-		setFormData(prev => ({
-			...prev,
-			[name]: value
-		}));
+		setFormData((prev) => ({ ...prev, [name]: value }));
 	};
 
-	const handleSubmit = async (e: React.FormEvent) => {
+	const handleSubmit = (e: React.FormEvent) => {
 		e.preventDefault();
-		setIsSubmitting(true);
-		setSubmitStatus('idle');
-
-		try {
-	
-			const message = `*New Contact Form Submission*
+		const message = `*New Contact Form Submission*
 
 *Name:* ${formData.name}
 *Email:* ${formData.email}
@@ -46,298 +30,123 @@ export default function Contact() {
 ---
 Sent from Mufeed e aam Dawakhana website`;
 
-			const whatsappUrl = `https://wa.me/${wa}?text=${encodeURIComponent(message)}`;
-			
-
-			window.open(whatsappUrl, '_blank');
-			
-
-			const emailSubject = `Contact Form: ${formData.subject || 'General Inquiry'}`;
-			const emailBody = `Name: ${formData.name}\nEmail: ${formData.email}\nPhone: ${formData.phone || 'Not provided'}\n\nMessage:\n${formData.message}`;
-			const emailUrl = `mailto:${contact.email}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
-			
-
+		try {
+			window.open(whatsappUrl(message), '_blank');
 			setSubmitStatus('success');
-			
-	
 			setTimeout(() => {
-				setFormData({
-					name: '',
-					email: '',
-					phone: '',
-					subject: '',
-					message: ''
-				});
+				setFormData(empty);
 				setSubmitStatus('idle');
 			}, 3000);
-
-		} catch (error) {
+		} catch {
 			setSubmitStatus('error');
-		} finally {
-			setIsSubmitting(false);
 		}
 	};
 
+	const channels = [
+		{ icon: Phone, title: contact.mainPhone, text: t('contact.callUs'), href: telUrl(contact.mainPhone), ltr: true },
+		{ icon: MessageCircle, title: 'WhatsApp', text: t('contact.chatWhatsApp'), href: whatsappChatUrl, external: true },
+		{ icon: Mail, title: contact.email, text: t('contact.sendEmail'), href: `mailto:${contact.email}`, ltr: true },
+		{ icon: Facebook, title: 'Facebook', text: isRTL ? 'ہمیں فالو کریں' : 'Follow us', href: contact.facebookUrl, external: true },
+		{ icon: MapPin, title: isRTL ? t('addresses.hyderabad') : contact.headOfficeAddress, text: t('contact.headOffice') },
+	];
+
+	const label = 'mb-1.5 block font-medium text-leaf-900';
+
 	return (
-		<div className="bg-gradient-to-br from-gray-50 to-white rounded-2xl p-8 shadow-sm border border-gray-100 overflow-hidden" dir={isRTL ? 'rtl' : 'ltr'}>
-			<div className="text-center mb-8">
-				<h2 className="text-3xl sm:text-4xl font-semibold text-gray-900 mb-2">{t('contact.title')}</h2>
-				<p className="text-gray-600">{t('contact.subtitle')}</p>
-			</div>
-			
-			<div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-			
-				<div className="space-y-6 min-w-0">
-					<div className="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
-						<h3 className={`text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2 ${isRTL ? 'flex-row-reverse justify-end' : ''}`}>
-							{!isRTL && <User className="h-5 w-5 text-rose-700" />}
-							{t('contact.contactPerson')}
-							{isRTL && <User className="h-5 w-5 text-rose-700" />}
-						</h3>
-						<p className={`text-lg font-medium text-gray-800 mb-2 ${isRTL ? 'text-right' : ''}`}>{contact.name}</p>
-						<p className={`text-gray-600 ${isRTL ? 'text-right' : ''}`}>{isRTL ? 'حکیم اور کلینک ڈائریکٹر' : 'Hakeem & Clinic Director'}</p>
-					</div>
+		<div className="container-site">
+			<h2 className="section-title">{t('contact.title')}</h2>
+			<p className="mt-3 text-lg text-ink-soft">{t('contact.subtitle')}</p>
 
-					<div className="bg-white rounded-xl p-6 shadow-sm border border-gray-200 min-w-0">
-						<h3 className={`text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2 ${isRTL ? 'flex-row-reverse justify-end' : ''}`}>
-							{!isRTL && <Building className="h-5 w-5 text-rose-700" />}
-							{t('contact.contactDetails')}
-							{isRTL && <Building className="h-5 w-5 text-rose-700" />}
-						</h3>
-						<div className="space-y-3 min-w-0">
-							<a 
-								href={`tel:${contact.mainPhone.replace(/\s/g,'')}`}
-								className={`flex items-center gap-2 p-3 rounded-lg hover:bg-gray-50 transition-colors group ${isRTL ? 'flex-row-reverse justify-end' : ''}`}
-							>
-								{!isRTL && (
-									<div className="flex-shrink-0 w-6 h-6 bg-rose-100 rounded-full flex items-center justify-center">
-										<Phone className="h-3 w-3 text-rose-700" />
-									</div>
-								)}
-								<div className={`flex-1 ${isRTL ? 'text-right' : ''}`}>
-									<p className="font-medium text-gray-900 group-hover:text-rose-700 text-xs sm:text-sm" dir="ltr">{contact.mainPhone}</p>
-									<p className="text-xs sm:text-sm text-gray-500">{t('contact.callUs')}</p>
-								</div>
-								{isRTL && (
-									<div className="flex-shrink-0 w-6 h-6 bg-rose-100 rounded-full flex items-center justify-center">
-										<Phone className="h-3 w-3 text-rose-700" />
-									</div>
-								)}
-							</a>
-							
-							<a 
-								href={`mailto:${contact.email}`}
-								className={`flex items-center gap-2 p-3 rounded-lg hover:bg-gray-50 transition-colors group ${isRTL ? 'flex-row-reverse justify-end' : ''}`}
-							>
-								{!isRTL && (
-									<div className="flex-shrink-0 w-6 h-6 bg-rose-100 rounded-full flex items-center justify-center">
-										<Mail className="h-3 w-3 text-rose-700" />
-									</div>
-								)}
-								<div className={`flex-1 ${isRTL ? 'text-right' : ''}`}>
-									<p className="font-medium text-gray-900 group-hover:text-rose-700 text-xs sm:text-sm" dir="ltr">{contact.email}</p>
-									<p className="text-xs sm:text-sm text-gray-500">{t('contact.sendEmail')}</p>
-								</div>
-								{isRTL && (
-									<div className="flex-shrink-0 w-6 h-6 bg-rose-100 rounded-full flex items-center justify-center">
-										<Mail className="h-3 w-3 text-rose-700" />
-									</div>
-								)}
-							</a>
-							
-							<a 
-								href={waLink}
-								target="_blank"
-								rel="noopener noreferrer"
-								className={`flex items-center gap-2 p-3 rounded-lg hover:bg-gray-50 transition-colors group ${isRTL ? 'flex-row-reverse justify-end' : ''}`}
-							>
-								{!isRTL && (
-									<div className="flex-shrink-0 w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
-										<MessageCircle className="h-4 w-4 text-green-600" />
-									</div>
-								)}
-								<div className={`min-w-0 flex-1 ${isRTL ? 'text-right' : ''}`}>
-									<p className="font-medium text-gray-900 group-hover:text-green-600">WhatsApp</p>
-									<p className="text-sm text-gray-500">{t('contact.chatWhatsApp')}</p>
-								</div>
-								{isRTL && (
-									<div className="flex-shrink-0 w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
-										<MessageCircle className="h-4 w-4 text-green-600" />
-									</div>
-								)}
-							</a>
-							
-							<a 
-								href={contact.facebookUrl}
-								target="_blank"
-								rel="noopener noreferrer"
-								className={`flex items-center gap-2 p-3 rounded-lg hover:bg-gray-50 transition-colors group ${isRTL ? 'flex-row-reverse justify-end' : ''}`}
-							>
-								{!isRTL && (
-									<div className="flex-shrink-0 w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
-										<Facebook className="h-4 w-4 text-blue-600" />
-									</div>
-								)}
-								<div className={`min-w-0 flex-1 ${isRTL ? 'text-right' : ''}`}>
-									<p className="font-medium text-gray-900 group-hover:text-blue-600">Facebook</p>
-									<p className="text-sm text-gray-500">{isRTL ? 'ہمیں فالو کریں' : 'Follow us'}</p>
-								</div>
-								{isRTL && (
-									<div className="flex-shrink-0 w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
-										<Facebook className="h-4 w-4 text-blue-600" />
-									</div>
-								)}
-							</a>
-							
-							<div className={`flex items-center gap-2 p-3 rounded-lg ${isRTL ? 'flex-row-reverse justify-end' : ''}`}>
-								{!isRTL && (
-									<div className="flex-shrink-0 w-8 h-8 bg-rose-100 rounded-full flex items-center justify-center">
-										<MapPin className="h-4 w-4 text-rose-700" />
-									</div>
-								)}
-								<div className={`min-w-0 flex-1 ${isRTL ? 'text-right' : ''}`}>
-									<p className="font-medium text-gray-900 break-words">{contact.headOfficeAddress}</p>
-									<p className="text-sm text-gray-500">{t('contact.headOffice')}</p>
-								</div>
-								{isRTL && (
-									<div className="flex-shrink-0 w-8 h-8 bg-rose-100 rounded-full flex items-center justify-center">
-										<MapPin className="h-4 w-4 text-rose-700" />
-									</div>
-								)}
-							</div>
-						</div>
-					</div>
+			<div className="mt-10 grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
+				<div className="min-w-0">
+					<h3 className="text-ink-soft">{t('contact.contactPerson')}</h3>
+					<p className="mt-1 font-display text-2xl font-semibold text-leaf-900">{isRTL ? t('about.founder.name') : contact.name.trim()}</p>
+					<p className="text-lg text-ink-soft">{isRTL ? 'حکیم اور کلینک ڈائریکٹر' : 'Hakeem & Clinic Director'}</p>
 
+					<h3 className="mt-10 text-ink-soft">{t('contact.contactDetails')}</h3>
+					<ul className="mt-2 divide-y divide-leaf-100 border-y border-leaf-100">
+						{channels.map(({ icon: Icon, title, text, href, external, ltr }) => {
+							const body = (
+								<>
+									<span className="grid h-12 w-12 flex-none place-items-center rounded-full bg-leaf-100 text-leaf-700 transition-colors duration-300 group-hover:bg-leaf-700 group-hover:text-white">
+										<Icon className="h-5 w-5" aria-hidden="true" />
+									</span>
+									<span className="min-w-0">
+										<bdi dir={ltr ? 'ltr' : undefined} className="block break-words text-lg font-semibold text-leaf-900">{title}</bdi>
+										<span className="block text-ink-soft">{text}</span>
+									</span>
+								</>
+							);
+							return (
+								<li key={text}>
+									{href ? (
+										<a href={href} {...(external && { target: '_blank', rel: 'noopener noreferrer' })} className="group flex items-center gap-4 py-4">{body}</a>
+									) : (
+										<div className="flex items-center gap-4 py-4">{body}</div>
+									)}
+								</li>
+							);
+						})}
+					</ul>
 				</div>
 
+				<div className="reveal rounded-[2rem] bg-leaf-50 p-6 sm:p-10">
+					<h3 className="font-display text-2xl font-semibold text-leaf-900">{t('contact.sendMessage')}</h3>
 
-				<div className="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
-					<h3 className={`text-xl font-semibold text-gray-900 mb-6 ${isRTL ? 'text-right' : ''}`}>{t('contact.sendMessage')}</h3>
-					
+					<div aria-live="polite">
+						{submitStatus === 'success' && (
+							<div className="panel-in mt-6 flex items-start gap-3 rounded-2xl bg-leaf-200 p-4 text-leaf-900">
+								<CheckCircle className="mt-0.5 h-6 w-6 flex-none" aria-hidden="true" />
+								<div>
+									<p className="font-semibold">{t('contact.success')}</p>
+									<p>{isRTL ? 'واٹس ایپ آپ کے پیغام کے ساتھ کھلنا چاہیے۔ اگر نہیں، تو براہ کرم دوبارہ کوشش کریں۔' : 'WhatsApp should open with your message. If not, please try again.'}</p>
+								</div>
+							</div>
+						)}
+						{submitStatus === 'error' && (
+							<div className="panel-in mt-6 flex items-start gap-3 rounded-2xl bg-white p-4 text-crimson-700 ring-1 ring-crimson-600">
+								<AlertCircle className="mt-0.5 h-6 w-6 flex-none" aria-hidden="true" />
+								<div>
+									<p className="font-semibold">{t('contact.error')}</p>
+									<p>{isRTL ? 'براہ کرم دوبارہ کوشش کریں یا ہم سے براہ راست رابطہ کریں۔' : 'Please try again or contact us directly.'}</p>
+								</div>
+							</div>
+						)}
+					</div>
 
-					{submitStatus === 'success' && (
-						<div className={`mb-6 p-4 bg-green-50 border border-green-200 rounded-lg flex items-center gap-3 ${isRTL ? 'flex-row-reverse justify-end' : ''}`}>
-							<CheckCircle className="h-5 w-5 text-green-600" />
-							<div className={isRTL ? 'text-right' : ''}>
-								<p className="text-green-800 font-medium">{t('contact.success')}</p>
-								<p className="text-green-600 text-sm">{isRTL ? 'واٹس ایپ آپ کے پیغام کے ساتھ کھلنا چاہیے۔ اگر نہیں، تو براہ کرم دوبارہ کوشش کریں۔' : 'WhatsApp should open with your message. If not, please try again.'}</p>
-							</div>
+					<form onSubmit={handleSubmit} className="mt-6 grid gap-5 sm:grid-cols-2">
+						<div className="sm:col-span-2">
+							<label htmlFor="name" className={label}>{t('contact.name')} *</label>
+							<input id="name" name="name" type="text" autoComplete="name" required value={formData.name} onChange={handleInputChange} className="field" placeholder={isRTL ? 'اپنا پورا نام درج کریں' : 'Enter your full name'} />
 						</div>
-					)}
-					
-					{submitStatus === 'error' && (
-						<div className={`mb-6 p-4 bg-red-50 border border-red-200 rounded-lg flex items-center gap-3 ${isRTL ? 'flex-row-reverse justify-end' : ''}`}>
-							<AlertCircle className="h-5 w-5 text-red-600" />
-							<div className={isRTL ? 'text-right' : ''}>
-								<p className="text-red-800 font-medium">{t('contact.error')}</p>
-								<p className="text-red-600 text-sm">{isRTL ? 'براہ کرم دوبارہ کوشش کریں یا ہم سے براہ راست رابطہ کریں۔' : 'Please try again or contact us directly.'}</p>
-							</div>
-						</div>
-					)}
-					
-					<form onSubmit={handleSubmit} className="space-y-4">
 						<div>
-							<label htmlFor="name" className={`block text-sm font-medium text-gray-700 mb-1 ${isRTL ? 'text-right' : ''}`}>{t('contact.name')} *</label>
-							<input 
-								id="name" 
-								name="name" 
-								type="text" 
-								value={formData.name}
-								onChange={handleInputChange}
-								required 
-								className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500 focus:border-rose-500 transition-colors" 
-								placeholder={isRTL ? 'اپنا پورا نام درج کریں' : 'Enter your full name'}
-								dir={isRTL ? 'rtl' : 'ltr'}
-								style={isRTL ? { textAlign: 'right' } : { textAlign: 'left' }}
-							/>
+							<label htmlFor="email" className={label}>{t('contact.email')} *</label>
+							<input id="email" name="email" type="email" autoComplete="email" required value={formData.email} onChange={handleInputChange} className="field" placeholder={isRTL ? 'اپنا ای میل ایڈریس درج کریں' : 'Enter your email address'} dir={formData.email ? 'ltr' : undefined} />
 						</div>
-						
 						<div>
-							<label htmlFor="email" className={`block text-sm font-medium text-gray-700 mb-1 ${isRTL ? 'text-right' : ''}`}>{t('contact.email')} *</label>
-							<input 
-								id="email" 
-								name="email" 
-								type="email" 
-								value={formData.email}
-								onChange={handleInputChange}
-								required 
-								className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500 focus:border-rose-500 transition-colors" 
-								placeholder={isRTL ? 'اپنا ای میل ایڈریس درج کریں' : 'Enter your email address'}
-								dir="ltr"
-								style={{ textAlign: 'left' }}
-							/>
+							<label htmlFor="phone" className={label}>{t('contact.phone')}</label>
+							<input id="phone" name="phone" type="tel" autoComplete="tel" value={formData.phone} onChange={handleInputChange} className="field" placeholder={isRTL ? 'اپنا فون نمبر درج کریں' : 'Enter your phone number'} dir={formData.phone ? 'ltr' : undefined} />
 						</div>
-						
-						<div>
-							<label htmlFor="phone" className={`block text-sm font-medium text-gray-700 mb-1 ${isRTL ? 'text-right' : ''}`}>{t('contact.phone')}</label>
-							<input 
-								id="phone" 
-								name="phone" 
-								type="tel" 
-								value={formData.phone}
-								onChange={handleInputChange}
-								className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500 focus:border-rose-500 transition-colors" 
-								placeholder={isRTL ? 'اپنا فون نمبر درج کریں' : 'Enter your phone number'}
-								dir="ltr"
-								style={{ textAlign: 'left' }}
-							/>
+						<div className="sm:col-span-2">
+							<label htmlFor="subject" className={label}>{t('contact.subject')}</label>
+							<input id="subject" name="subject" type="text" value={formData.subject} onChange={handleInputChange} className="field" placeholder={isRTL ? 'یہ کس بارے میں ہے؟' : 'What is this regarding?'} />
 						</div>
-						
-						<div>
-							<label htmlFor="subject" className={`block text-sm font-medium text-gray-700 mb-1 ${isRTL ? 'text-right' : ''}`}>{t('contact.subject')}</label>
-							<input 
-								id="subject" 
-								name="subject" 
-								type="text" 
-								value={formData.subject}
-								onChange={handleInputChange}
-								className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500 focus:border-rose-500 transition-colors" 
-								placeholder={isRTL ? 'یہ کس بارے میں ہے؟' : 'What is this regarding?'}
-								dir={isRTL ? 'rtl' : 'ltr'}
-								style={isRTL ? { textAlign: 'right' } : { textAlign: 'left' }}
-							/>
+						<div className="sm:col-span-2">
+							<label htmlFor="message" className={label}>{t('contact.message')} *</label>
+							<textarea id="message" name="message" rows={4} required value={formData.message} onChange={handleInputChange} className="field resize-none" placeholder={isRTL ? 'براہ کرم اپنی انکوائری یا اپائنٹمنٹ کی درخواست بیان کریں...' : 'Please describe your inquiry or appointment request...'} />
 						</div>
-						
-						<div>
-							<label htmlFor="message" className={`block text-sm font-medium text-gray-700 mb-1 ${isRTL ? 'text-right' : ''}`}>{t('contact.message')} *</label>
-							<textarea 
-								id="message" 
-								name="message" 
-								rows={4} 
-								value={formData.message}
-								onChange={handleInputChange}
-								required
-								className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500 focus:border-rose-500 transition-colors resize-none" 
-								placeholder={isRTL ? 'براہ کرم اپنی انکوائری یا اپائنٹمنٹ کی درخواست بیان کریں...' : 'Please describe your inquiry or appointment request...'}
-								dir={isRTL ? 'rtl' : 'ltr'}
-								style={isRTL ? { textAlign: 'right' } : { textAlign: 'left' }}
-							/>
+						<div className="sm:col-span-2">
+							<button type="submit" className="btn btn-dark w-full">
+								<Send className="h-5 w-5 rtl:-scale-x-100" aria-hidden="true" />
+								{t('contact.send')}
+							</button>
+							<p className="mt-3 text-center text-ink-soft">
+								{isRTL ? 'آپ کا پیغام براہ راست ہمارے کلینک کو واٹس ایپ کے ذریعے بھیجا جائے گا۔' : 'Your message will be sent via WhatsApp to our clinic directly.'}
+							</p>
 						</div>
-						
-						<button 
-							type="submit" 
-							disabled={isSubmitting}
-							className={`w-full inline-flex items-center justify-center gap-2 px-6 py-3 bg-rose-700 text-white font-medium rounded-lg hover:bg-rose-800 focus:outline-none focus:ring-2 focus:ring-rose-500 focus:ring-offset-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${isRTL ? 'flex-row-reverse' : ''}`}
-						>
-							{isSubmitting ? (
-								<>
-									<div className="animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent"></div>
-									{t('contact.sending')}
-								</>
-							) : (
-								<>
-									<Send className="h-4 w-4" />
-									{t('contact.send')}
-								</>
-							)}
-						</button>
-						
-						<p className="text-xs text-gray-500 text-center mt-3">
-							{isRTL ? 'آپ کا پیغام براہ راست ہمارے کلینک کو واٹس ایپ کے ذریعے بھیجا جائے گا۔' : 'Your message will be sent via WhatsApp to our clinic directly.'}
-						</p>
 					</form>
 				</div>
 			</div>
 		</div>
 	);
-} 
+}

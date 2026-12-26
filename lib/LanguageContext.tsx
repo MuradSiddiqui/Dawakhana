@@ -1,5 +1,6 @@
 'use client';
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { flushSync } from 'react-dom';
 import { Language, languages } from './languages';
 import { translations } from './translations';
 
@@ -13,34 +14,36 @@ interface LanguageContextType {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguage] = useState<Language>('en');
+  const [language, setLanguageState] = useState<Language>('en');
 
   useEffect(() => {
-    // Load saved language from localStorage
     const savedLanguage = localStorage.getItem('language') as Language;
     if (savedLanguage && languages[savedLanguage]) {
-      setLanguage(savedLanguage);
+      setLanguageState(savedLanguage);
     }
   }, []);
 
   useEffect(() => {
-    localStorage.setItem('language', language);
-    
-    const body = document.body;
-    const html = document.documentElement;
-    
-    if (language === 'ur') {
-      body.classList.add('font-urdu');
-      body.dir = 'rtl';
-      html.dir = 'rtl';
-      html.lang = 'ur';
-    } else {
-      body.classList.remove('font-urdu');
-      body.dir = 'ltr';
-      html.dir = 'ltr';
-      html.lang = 'en';
-    }
+    document.documentElement.lang = language;
+    document.documentElement.dir = languages[language].dir;
   }, [language]);
+
+  const setLanguage = (next: Language) => {
+    if (next === language) return;
+    localStorage.setItem('language', next);
+
+    const apply = () => {
+      flushSync(() => setLanguageState(next));
+      document.documentElement.lang = next;
+      document.documentElement.dir = languages[next].dir;
+    };
+
+    // Cross-fade the whole page where the browser supports it.
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (doc.startViewTransition && !reduced) doc.startViewTransition(apply);
+    else apply();
+  };
 
   const isRTL = languages[language].dir === 'rtl';
 

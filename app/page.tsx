@@ -3,40 +3,40 @@ import Hero from '../components/Hero';
 import About from '../components/About';
 import BranchesGrid from '../components/BranchesGrid';
 import TimingsAndMaps from '../components/TimingsAndMaps';
+import VisitPlanner from '../components/VisitPlanner';
 import Contact from '../components/Contact';
 import Footer from '../components/Footer';
 import FloatingButtons from '../components/FloatingButtons';
 import EventGif from '../components/EventGif';
-// import HappyNewYearGif from '../components/HappyNewYearGif'; // Archived - kept for reference
 
 export default function Page() {
 	return (
-		<div>
+		<>
 			{/* Event GIF - Configure in lib/eventGifConfig.ts */}
 			<EventGif />
-			{/* <HappyNewYearGif /> */} {/* Archived - use EventGif instead */}
 			<Header />
-			<main>
+			<main id="main">
 				<section id="home">
 					<Hero />
 				</section>
-				<div className="space-y-24 py-24">
-					<section id="about" className="container-site">
-						<About />
-					</section>
-					<section id="branches" className="container-site">
-						<BranchesGrid />
-					</section>
-					<section id="timings-maps" className="container-site">
-						<TimingsAndMaps />
-					</section>
-					<section id="contact" className="container-site">
-						<Contact />
-					</section>
-				</div>
+				<section id="about" className="py-20 lg:py-32">
+					<About />
+				</section>
+				<section id="branches" className="pb-20 lg:pb-32">
+					<BranchesGrid />
+				</section>
+				<section id="timings-maps" className="bg-leaf-50 py-20 lg:py-28">
+					<TimingsAndMaps />
+				</section>
+				<section id="visit">
+					<VisitPlanner />
+				</section>
+				<section id="contact" className="py-20 lg:py-32">
+					<Contact />
+				</section>
 			</main>
 			<Footer />
 			<FloatingButtons />
-		</div>
+		</>
 	);
-} 
+}

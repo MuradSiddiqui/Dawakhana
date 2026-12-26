@@ -2,577 +2,321 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ---------- Foundations ---------- */
+
 :root {
-	--brand: #e11d48; /* rose-600 */
+	--font-body: var(--font-hanken), system-ui, sans-serif;
+	--font-display: var(--font-alexandria), system-ui, sans-serif;
+	--ease: cubic-bezier(.2, .7, .2, 1);
 }
 
 html {
 	scroll-behavior: smooth;
-}
-
-body {
-	@apply bg-white text-gray-800 antialiased;
-	font-feature-settings: 'kern' 1, 'liga' 1;
-	-webkit-font-smoothing: antialiased;
-	-moz-osx-font-smoothing: grayscale;
-	text-rendering: optimizeLegibility;
-}
-
-/* Typography improvements */
-h1, h2, h3, h4, h5, h6 {
-	@apply font-semibold tracking-tight;
-	line-height: 1.2;
-}
-
-p {
-	@apply leading-relaxed;
-}
-
-/* Urdu/Arabic text styling */
-[lang="ur"], .font-urdu {
-	font-family: var(--font-urdu), 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif;
-	line-height: 2;
-	letter-spacing: 0;
-	word-spacing: 0.05em;
-	/* Mobile Safari text rendering optimizations */
-	-webkit-font-smoothing: antialiased;
-	-moz-osx-font-smoothing: grayscale;
-	text-rendering: optimizeLegibility;
-	/* Font feature settings for proper Urdu rendering */
-	font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1, 'ccmp' 1, 'locl' 1, 'mark' 1, 'mkmk' 1;
-	-webkit-font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1, 'ccmp' 1, 'locl' 1, 'mark' 1, 'mkmk' 1;
-	-moz-font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1, 'ccmp' 1, 'locl' 1, 'mark' 1, 'mkmk' 1;
-	/* Prevent text distortion */
+	scroll-padding-top: 5rem;
 	-webkit-text-size-adjust: 100%;
 	text-size-adjust: 100%;
 }
 
-/* RTL Support */
-[dir="rtl"] {
-	direction: rtl;
+/* "Larger text" button in the header. All sizes are in rem, so this scales the whole site. */
+html[data-text='large'] {
+	font-size: 118.75%;
 }
 
-/* RTL Text alignment - be specific to avoid breaking layouts */
-[dir="rtl"] p,
-[dir="rtl"] h1,
-[dir="rtl"] h2,
-[dir="rtl"] h3,
-[dir="rtl"] h4,
-[dir="rtl"] h5,
-[dir="rtl"] h6,
-[dir="rtl"] label {
-	text-align: right;
+body {
+	@apply bg-white text-ink antialiased;
+	font-family: var(--font-body);
+	overflow-x: clip;
+	-webkit-tap-highlight-color: transparent;
 }
 
-/* Keep centered elements centered */
-[dir="rtl"] .text-center,
-[dir="rtl"] [class*="text-center"],
-[dir="rtl"] [class*="justify-center"] {
-	text-align: center;
+h1, h2, h3, h4 {
+	font-family: var(--font-display);
+	text-wrap: balance;
 }
 
-/* Override text alignment for specific classes */
-.text-left {
-	text-align: left !important;
+p {
+	text-wrap: pretty;
 }
 
-.text-right {
-	text-align: right !important;
+/* Fonts follow the nearest lang attribute, so Urdu passages work inside an English page and the reverse. */
+[lang='ur'] {
+	--font-body: var(--font-urdu), 'Jameel Noori Nastaleeq', serif;
+	--font-display: var(--font-urdu), 'Jameel Noori Nastaleeq', serif;
+	font-family: var(--font-body);
 }
 
-/* Ensure numbers and emails stay LTR */
-[dir="ltr"] {
-	direction: ltr;
-	text-align: left;
+/* Nastaliq hangs far below the line, so Urdu needs taller lines and no tracking. */
+[lang='ur'],
+[lang='ur'] :where(h1, h2, h3, h4, p, a, button, span, li, label, dt, dd, div) {
+	line-height: 2.1;
+	letter-spacing: 0;
 }
 
-/* RTL Input field styling */
-[dir="rtl"] input[type="text"],
-[dir="rtl"] input[type="email"],
-[dir="rtl"] input[type="tel"],
-[dir="rtl"] textarea {
-	text-align: right;
+[lang='en'] {
+	--font-body: var(--font-hanken), system-ui, sans-serif;
+	--font-display: var(--font-alexandria), system-ui, sans-serif;
+	font-family: var(--font-body);
+	line-height: 1.6;
+	letter-spacing: normal;
 }
 
-/* Override for specific LTR inputs */
-input[dir="ltr"],
-textarea[dir="ltr"] {
-	text-align: left !important;
+:focus-visible {
+	outline: 3px solid theme('colors.star.400');
+	outline-offset: 3px;
+	border-radius: .5rem;
 }
 
-/* RTL placeholder text alignment */
-[dir="rtl"] input::placeholder,
-[dir="rtl"] textarea::placeholder {
-	text-align: right;
+::selection {
+	background: theme('colors.leaf.200');
 }
 
-/* RTL Flex adjustments - only reverse horizontal flex */
-[dir="rtl"] .flex-row {
-	flex-direction: row-reverse;
+/* ---------- Components ---------- */
+
+@layer components {
+	.container-site {
+		@apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+	}
+
+	.section-title {
+		@apply font-display text-3xl font-semibold tracking-tight text-leaf-900 sm:text-4xl lg:text-5xl;
+		line-height: 1.15;
+	}
+
+	.btn {
+		@apply inline-flex min-h-[3rem] items-center justify-center gap-2.5 rounded-full px-6 py-2.5 text-center text-base font-semibold;
+		transition: background-color .25s, color .25s, border-color .25s, box-shadow .25s, transform .25s var(--ease);
+	}
+
+	.btn:active {
+		transform: scale(.97);
+	}
+
+	.btn-primary {
+		@apply bg-crimson-600 text-white hover:bg-crimson-700;
+	}
+
+	.btn-dark {
+		@apply bg-leaf-800 text-white hover:bg-leaf-900;
+	}
+
+	.btn-line {
+		@apply border border-leaf-300 bg-white/70 text-leaf-800 hover:border-leaf-600 hover:bg-white;
+	}
+
+	.field {
+		@apply w-full rounded-xl border border-leaf-200 bg-white px-4 py-3 text-base text-ink transition-colors placeholder:text-ink-soft/70 hover:border-leaf-400 focus:border-leaf-600 focus:outline-none focus:ring-4 focus:ring-leaf-200/70;
+	}
+
+	.no-scrollbar {
+		scrollbar-width: none;
+	}
+
+	.no-scrollbar::-webkit-scrollbar {
+		display: none;
+	}
 }
 
-/* Keep column flex as is */
-[dir="rtl"] .flex-col {
-	flex-direction: column;
+/* Pointed arch, the shape of the logo's drop and of a mehrab. Used for portraits. */
+.arch {
+	clip-path: url(#arch);
 }
 
-/* Reverse gap positioning for flex items */
-[dir="rtl"] .gap-2,
-[dir="rtl"] .gap-3,
-[dir="rtl"] .gap-4,
-[dir="rtl"] .gap-6,
-[dir="rtl"] .gap-8 {
-	direction: rtl;
+/* Star-and-cross lines, a still version of the hero water for quieter places. */
+.girih {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96' fill='none' stroke='%238cc6a4' stroke-width='1'%3E%3Cpath d='M48 0 62 14H82V34L96 48 82 62V82H62L48 96 34 82H14V62L0 48 14 34V14H34Z'/%3E%3C/svg%3E");
+	background-size: 96px 96px;
 }
 
-/* Hero section centering */
-.hero-heading {
-	text-align: center !important;
-	display: block;
-	width: 100%;
-	margin-left: auto;
-	margin-right: auto;
+/* Tear-off edge of the visit slip. */
+.slip {
+	--r: 7px;
+	-webkit-mask: radial-gradient(circle at 50% 100%, transparent var(--r), #000 calc(var(--r) + .5px)) 50% 0 / 22px calc(100% - 1px) repeat-x;
+	mask: radial-gradient(circle at 50% 100%, transparent var(--r), #000 calc(var(--r) + .5px)) 50% 0 / 22px calc(100% - 1px) repeat-x;
 }
 
-[dir="rtl"] .hero-heading {
-	text-align: center !important;
+/* ---------- Motion ---------- */
+/* Everything is visible without animation; motion is only added when the visitor allows it. */
+
+.read-progress {
+	display: none;
 }
 
-[dir="ltr"] .hero-heading {
-	text-align: center !important;
+.panel-in, .pulse-dot::after, .word, .hero-in, .logo-drop {
+	animation: none;
 }
 
-/* RTL Spacing adjustments */
-[dir="rtl"] .ml-auto {
-	margin-left: 0;
-	margin-right: auto;
+@keyframes word {
+	from { opacity: 0; filter: blur(10px); transform: translateY(.35em); }
 }
 
-[dir="rtl"] .mr-auto {
-	margin-right: 0;
-	margin-left: auto;
+@keyframes hero-in {
+	from { opacity: 0; transform: translateY(18px); }
 }
 
-/* RTL Padding adjustments for better spacing */
-[dir="rtl"] .pl-2 {
-	padding-left: 0;
-	padding-right: 0.5rem;
+@keyframes logo-drop {
+	0% { opacity: 0; transform: translateY(-90px) scaleY(1.12); }
+	55% { opacity: 1; transform: translateY(0) scaleY(1); }
+	70% { transform: translateY(5px) scale(1.04, .95); }
+	100% { transform: none; }
 }
 
-[dir="rtl"] .pr-2 {
-	padding-right: 0;
-	padding-left: 0.5rem;
+@keyframes panel-in {
+	from { opacity: 0; transform: translateY(14px); }
 }
 
-[dir="rtl"] .pl-4 {
-	padding-left: 0;
-	padding-right: 1rem;
+@keyframes pulse-dot {
+	to { transform: scale(3); opacity: 0; }
 }
 
-[dir="rtl"] .pr-4 {
-	padding-right: 0;
-	padding-left: 1rem;
+@keyframes rise {
+	from { opacity: 0; transform: translateY(44px); }
 }
 
-/* RTL Border radius */
-[dir="rtl"] .rounded-l {
-	border-top-left-radius: 0;
-	border-bottom-left-radius: 0;
-	border-top-right-radius: 0.25rem;
-	border-bottom-right-radius: 0.25rem;
+@keyframes bar-grow {
+	from { transform: scaleX(0); }
 }
 
-[dir="rtl"] .rounded-r {
-	border-top-right-radius: 0;
-	border-bottom-right-radius: 0;
-	border-top-left-radius: 0.25rem;
-	border-bottom-left-radius: 0.25rem;
+@keyframes drift {
+	from { transform: translateY(-5%) scale(1.12); }
+	to { transform: translateY(5%) scale(1.12); }
 }
 
-/* Don't flip icons - they should remain in their original orientation */
-/* Icons are universally understood and shouldn't be mirrored */
-
-.container-site {
-	@apply max-w-7xl px-4 sm:px-6 lg:px-8 mx-auto;
+@keyframes ink-in {
+	from { opacity: .16; }
 }
 
-/* Custom Animations */
+@keyframes draw-x {
+	from { transform: scaleX(0); }
+}
+
+@keyframes draw-y {
+	from { transform: scaleY(0); }
+}
+
+@keyframes header-solid {
+	to { background-color: rgb(255 255 255 / .9); box-shadow: 0 1px 0 theme('colors.leaf.100'), 0 14px 30px -24px rgb(11 54 35 / .5); }
+}
+
 @keyframes fade-in {
-	from {
-		opacity: 0;
-		transform: translateY(20px);
-	}
-	to {
-		opacity: 1;
-		transform: translateY(0);
-	}
-}
-
-@keyframes slide-up {
-	from {
-		opacity: 0;
-		transform: translateY(30px);
-	}
-	to {
-		opacity: 1;
-		transform: translateY(0);
-	}
-}
-
-@keyframes slide-in-left {
-	from {
-		opacity: 0;
-		transform: translateX(-30px);
-	}
-	to {
-		opacity: 1;
-		transform: translateX(0);
-	}
-}
-
-@keyframes slide-in-right {
-	from {
-		opacity: 0;
-		transform: translateX(30px);
-	}
-	to {
-		opacity: 1;
-		transform: translateX(0);
-	}
-}
-
-@keyframes pulse-glow {
-	0%, 100% {
-		box-shadow: 0 0 20px rgba(225, 29, 72, 0.3);
-	}
-	50% {
-		box-shadow: 0 0 30px rgba(225, 29, 72, 0.5);
-	}
-}
-
-@keyframes pulse-slow {
-	0%, 100% {
-		transform: scale(1);
-		opacity: 1;
-	}
-	50% {
-		transform: scale(1.02);
-		opacity: 0.98;
-	}
+	from { opacity: 0; }
 }
 
 .animate-fade-in {
-	animation: fade-in 0.8s ease-out forwards;
+	animation: fade-in .6s ease-out both;
 }
 
-.animate-slide-up {
-	animation: slide-up 0.8s ease-out forwards;
-}
-
-.animate-slide-in-left {
-	animation: slide-in-left 0.8s ease-out forwards;
-}
-
-.animate-slide-in-right {
-	animation: slide-in-right 0.8s ease-out forwards;
-}
-
-.animate-pulse-glow {
-	animation: pulse-glow 2s ease-in-out infinite;
-}
-
-.animate-pulse-slow {
-	animation: pulse-slow 3s ease-in-out infinite;
-}
-
-/* Smooth hover effects */
-.hover-lift {
-	transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.hover-lift:hover {
-	transform: translateY(-4px);
-	box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-	width: 8px;
-}
-
-::-webkit-scrollbar-track {
-	background: #f1f5f9;
-}
-
-::-webkit-scrollbar-thumb {
-	background: #e11d48;
-	border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-	background: #be185d;
-}
-
-/* Mobile-specific Urdu font rendering fixes */
-@media screen and (max-width: 768px) {
-	/* Enhanced Urdu text rendering on mobile */
-	[lang="ur"], .font-urdu, [dir="rtl"] {
-		-webkit-font-smoothing: antialiased;
-		-moz-osx-font-smoothing: grayscale;
-		text-rendering: optimizeLegibility;
-		font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1, 'ccmp' 1, 'locl' 1, 'mark' 1, 'mkmk' 1, 'curs' 1;
-		-webkit-font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1, 'ccmp' 1, 'locl' 1, 'mark' 1, 'mkmk' 1, 'curs' 1;
-		line-height: 2.2;
-		word-spacing: 0.08em;
-		letter-spacing: 0;
-		/* Prevent text distortion on mobile */
-		-webkit-text-size-adjust: 100%;
-		-ms-text-size-adjust: 100%;
-		text-size-adjust: 100%;
-		/* Better character rendering */
-		font-synthesis: none;
-		-webkit-font-synthesis: none;
-		-moz-font-synthesis: none;
+@media (prefers-reduced-motion: no-preference) {
+	.word {
+		display: inline-block;
+		animation: word .9s var(--ease) both;
+		animation-delay: calc(var(--i) * 130ms + 500ms);
 	}
-	
-	/* Specific fix for RTL headings */
-	[dir="rtl"] h1, 
-	[dir="rtl"] h2, 
-	[dir="rtl"] h3, 
-	[dir="rtl"] h4 {
-		line-height: 2;
-		word-break: keep-all;
-		overflow-wrap: normal;
+
+	.hero-in {
+		animation: hero-in .9s var(--ease) both;
+		animation-delay: var(--d, 0ms);
 	}
-	
-	/* Specific fix for RTL paragraphs */
-	[dir="rtl"] p {
-		line-height: 2.2;
-		word-break: keep-all;
-		overflow-wrap: normal;
+
+	.logo-drop {
+		animation: logo-drop 1s var(--ease) both;
+	}
+
+	.panel-in {
+		animation: panel-in .5s var(--ease) both;
+	}
+
+	.pulse-dot::after {
+		animation: pulse-dot 1.8s ease-out infinite;
+	}
+
+	.bar {
+		animation: bar-grow .8s var(--ease) both;
+		animation-delay: calc(var(--i, 0) * 60ms);
+	}
+
+	/* Scroll-linked effects run off the main thread, with no JavaScript. */
+	@supports (animation-timeline: view()) {
+		.reveal {
+			animation: rise linear both;
+			animation-timeline: view();
+			animation-range: entry 0% cover 22%;
+		}
+
+		.drift {
+			animation: drift linear both;
+			animation-timeline: view();
+		}
+
+		.ink-words > span {
+			animation: ink-in linear both;
+			animation-timeline: view();
+			animation-range: cover 18% cover 38%;
+		}
+
+		.draw-line {
+			animation: draw-y linear both;
+			animation-timeline: view();
+			animation-range: entry 40% cover 50%;
+		}
+
+		.read-progress {
+			display: block;
+			animation: draw-x linear both;
+			animation-timeline: scroll(root);
+		}
 	}
 }
 
-/* Mobile touch event fixes */
-@media screen and (max-width: 768px) {
-	/* Prevent unwanted touch behaviors on mobile */
-	body {
-		touch-action: manipulation;
-		-webkit-tap-highlight-color: transparent;
-	}
-	
-	/* Prevent accidental navigation on all sections */
-	section, main, div {
-		touch-action: manipulation;
-	}
-	
-	/* Ensure links and buttons work properly */
-	a, button {
-		touch-action: manipulation;
-		-webkit-tap-highlight-color: rgba(225, 29, 72, 0.2);
-	}
-	
-	.branch-section,
-	.timings-maps-section {
-		touch-action: manipulation;
-		-webkit-touch-callout: none;
-		-webkit-user-select: none;
-		-khtml-user-select: none;
-		-moz-user-select: none;
-		-ms-user-select: none;
-		user-select: none;
-	}
-	
-	/* Allow text selection in specific areas */
-	.branch-section h3,
-	.branch-section p,
-	.branch-section table {
-		-webkit-user-select: text;
-		-khtml-user-select: text;
-		-moz-user-select: text;
-		-ms-user-select: text;
-		user-select: text;
-	}
-	
-	/* Prevent ghost clicks and double-tap zoom */
-	* {
-		-webkit-tap-highlight-color: transparent;
-		-webkit-touch-callout: none;
-	}
-	
-	/* Re-enable for interactive elements */
-	input, textarea, select {
-		-webkit-touch-callout: default;
-		-webkit-tap-highlight-color: rgba(225, 29, 72, 0.1);
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+	@supports (animation-timeline: view()) {
+		.draw-line {
+			animation-name: draw-x;
+		}
 	}
 }
 
-/* Blog-specific styles */
-.line-clamp-2 {
-	display: -webkit-box;
-	-webkit-line-clamp: 2;
-	-webkit-box-orient: vertical;
-	overflow: hidden;
-}
-
-.line-clamp-3 {
-	display: -webkit-box;
-	-webkit-line-clamp: 3;
-	-webkit-box-orient: vertical;
-	overflow: hidden;
-}
-
-/* Blog prose styling */
-.prose {
-	color: #374151;
-	line-height: 1.75;
-}
-
-.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
-	color: #111827;
-	font-weight: 600;
-	margin-top: 2rem;
-	margin-bottom: 1rem;
-}
-
-.prose h1 {
-	font-size: 2.25rem;
-	line-height: 1.2;
-}
-
-.prose h2 {
-	font-size: 1.875rem;
-	line-height: 1.3;
-}
-
-.prose h3 {
-	font-size: 1.5rem;
-	line-height: 1.4;
-}
-
-.prose p {
-	margin-bottom: 1.5rem;
-}
-
-.prose ul, .prose ol {
-	margin-bottom: 1.5rem;
-	padding-left: 1.5rem;
-}
-
-.prose li {
-	margin-bottom: 0.5rem;
-}
-
-.prose blockquote {
-	border-left: 4px solid #e11d48;
-	padding-left: 1rem;
-	margin: 1.5rem 0;
-	font-style: italic;
-	color: #6b7280;
-}
-
-.prose code {
-	background-color: #f3f4f6;
-	padding: 0.25rem 0.5rem;
-	border-radius: 0.25rem;
-	font-size: 0.875rem;
-}
-
-.prose pre {
-	background-color: #1f2937;
-	color: #f9fafb;
-	padding: 1rem;
-	border-radius: 0.5rem;
-	overflow-x: auto;
-	margin: 1.5rem 0;
-}
-
-.prose img {
-	border-radius: 0.5rem;
-	margin: 1.5rem 0;
-}
-
-/* Container site utility */
-.container-site {
-	@apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
-}
-
-/* Blog image styling */
-.blog-featured-image {
+.pulse-dot {
 	position: relative;
-	overflow: hidden;
+	display: inline-block;
+	width: .625rem;
+	height: .625rem;
+	flex: none;
+	border-radius: 999px;
+	background: currentColor;
 }
 
-.blog-featured-image img {
-	object-fit: cover;
-	object-position: center;
+.pulse-dot::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	background: currentColor;
+	opacity: .5;
 }
 
-/* Blog card images - cover full width */
-.blog-card-image {
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
-	object-position: center;
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: .35s;
 }
 
-/* Blog content styling */
-.blog-content {
-	line-height: 1.8;
-	font-size: 1.1rem;
+@media (prefers-reduced-motion: reduce) {
+	html { scroll-behavior: auto; }
+	*, *::before, *::after { transition-duration: .01ms !important; }
 }
 
-.blog-content p {
-	margin-bottom: 1.5rem;
+@media print {
+	.reveal, .ink-words > span { animation: none !important; }
 }
 
-.blog-content ul, .blog-content ol {
-	margin-bottom: 1.5rem;
-	padding-left: 1.5rem;
+/* ---------- Blog article ---------- */
+
+.article-body {
+	white-space: pre-wrap;
+	font-size: 1.125rem;
+	line-height: 1.85;
 }
 
-.blog-content li {
-	margin-bottom: 0.5rem;
+[lang='ur'].article-body,
+[lang='ur'] .article-body {
+	line-height: 2.5;
 }
-
-/* Urdu content styling */
-[dir="rtl"] .blog-content {
-	text-align: right;
-	line-height: 2.2;
-}
-
-[dir="rtl"] .blog-content ul, 
-[dir="rtl"] .blog-content ol {
-	padding-right: 1.5rem;
-	padding-left: 0;
-}
-
-/* Professional blog enhancements */
-.blog-card-hover {
-	transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.blog-card-hover:hover {
-	transform: translateY(-8px) scale(1.02);
-	box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-}
-
-/* Gradient text effects */
-.gradient-text {
-	background: linear-gradient(135deg, #f43f5e, #e11d48);
-	-webkit-background-clip: text;
-	-webkit-text-fill-color: transparent;
-	background-clip: text;
-}
-
-/* Professional button styles */
-.btn-primary {
-	background: linear-gradient(135deg, #f43f5e, #e11d48);
-	transition: all 0.3s ease;
-}
-
-.btn-primary:hover {
-	background: linear-gradient(135deg, #e11d48, #be123c);
-	transform: translateY(-2px);
-	box-shadow: 0 10px 25px rgba(244, 63, 94, 0.3);
-} 

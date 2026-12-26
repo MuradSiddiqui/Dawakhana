@@ -78,6 +78,79 @@ export const translations = {
       allRightsReserved: 'All rights reserved.'
     },
     
+    // Strings added with the 2026 redesign. Everything above is the original content.
+    cities: { karachi: 'Karachi', hyderabad: 'Hyderabad', mirpurkhas: 'Mirpurkhas', dadu: 'Dadu' },
+    addresses: { karachi: 'Karachi, Pakistan', hyderabad: 'Hyderabad, Pakistan', mirpurkhas: 'Mirpurkhas, Pakistan', dadu: 'Dadu, Pakistan' },
+
+    status: {
+      openNow: 'Open now',
+      closes: 'closes',
+      opensToday: 'Opens today',
+      nextOpen: 'Next open',
+      today: 'Today',
+      tomorrow: 'Tomorrow',
+      closedToday: 'Closed today',
+      allClosed: 'All clinics closed',
+      week: 'Which clinic is open, day by day',
+      pakistanTime: 'Pakistan time',
+      viewDetails: 'Click to view details',
+      closureNotice: 'Clinics closed for',
+      to: 'to'
+    },
+
+    planner: {
+      nav: 'Plan a visit',
+      title: 'Plan your visit',
+      intro: 'Each clinic opens on different days. Pick your city to see the next dates, then send your request on WhatsApp.',
+      stepClinic: 'Choose a clinic',
+      stepDay: 'Choose a day',
+      stepName: 'Your name',
+      namePlaceholder: 'Enter your full name',
+      note: 'Note (optional)',
+      notePlaceholder: 'Anything the clinic should know before you come',
+      slip: 'Visit request',
+      clinic: 'Clinic',
+      day: 'Day',
+      time: 'Time',
+      patient: 'Name',
+      phone: 'Phone',
+      send: 'Send on WhatsApp',
+      calendar: 'Add to calendar',
+      confirm: 'This is a request, not a confirmed booking. Please wait for the clinic to reply, and call before travelling on public holidays.',
+      greeting: 'Assalamualaikum, I would like to visit the clinic.',
+      noDates: 'No open dates in the next four weeks. Please call the clinic.'
+    },
+
+    heritage: {
+      languages: 'Languages he spoke',
+      y1: '1925',
+      y1Text: 'Hakeem Makhdoom Muhammad Murad Siddiqui is born in Sehwan Sharif',
+      y2: '1993',
+      y2Text: 'Hakeem Muhammad Mohsin Siddiqui begins operating the clinics',
+      y3: 'Today',
+      y3Text: 'Four clinics across Sindh, registered with the Sindh Healthcare Commission',
+      director: 'Clinic Director',
+      founder: 'Founder',
+      founderName: 'Hakeem Makhdoom Muhammad Murad Siddiqui'
+    },
+
+    tools: {
+      brand: 'Mufeed e aam Dawakhana',
+      largerText: 'Larger text',
+      language: 'Language',
+      menu: 'Menu',
+      close: 'Close menu',
+      share: 'Share',
+      copied: 'Link copied',
+      photos: 'Photos',
+      clinicLabel: 'Clinic',
+      preciseLocation: 'Precise location shown',
+      openMap: 'Open',
+      backToTop: 'Scroll to top',
+      whatsapp: 'Contact us on WhatsApp',
+      skip: 'Skip to content'
+    },
+
     common: {
       closed: 'Closed',
       open: 'Open',
@@ -167,8 +240,81 @@ export const translations = {
       getInTouch: 'رابطہ کریں',
       multipleLocations: 'کئی مقامات',
       contactBranches: 'شاخوں سے براہ راست رابطہ کریں',
+      allRightsReserved: 'جملہ حقوق محفوظ ہیں۔'
     },
     
+    cities: { karachi: 'کراچی', hyderabad: 'حیدرآباد', mirpurkhas: 'میرپورخاص', dadu: 'دادو' },
+    addresses: { karachi: 'کراچی، پاکستان', hyderabad: 'حیدرآباد، پاکستان', mirpurkhas: 'میرپورخاص، پاکستان', dadu: 'دادو، پاکستان' },
+
+    status: {
+      openNow: 'ابھی کھلا ہے',
+      closes: 'بند ہونے کا وقت',
+      opensToday: 'آج کھلے گا',
+      nextOpen: 'اگلی بار کھلے گا',
+      today: 'آج',
+      tomorrow: 'کل',
+      closedToday: 'آج بند ہے',
+      allClosed: 'تمام شاخیں بند',
+      week: 'کس دن کون سی شاخ کھلی ہے',
+      pakistanTime: 'پاکستانی وقت',
+      viewDetails: 'تفصیل دیکھیں',
+      closureNotice: 'شاخیں بند رہیں گی:',
+      to: 'تا'
+    },
+
+    planner: {
+      nav: 'آمد کا وقت طے کریں',
+      title: 'اپنی آمد کا وقت طے کریں',
+      intro: 'ہر شاخ مختلف دنوں میں کھلتی ہے۔ اپنا شہر منتخب کریں، اگلی تاریخیں دیکھیں اور واٹس ایپ پر درخواست بھیجیں۔',
+      stepClinic: 'شاخ منتخب کریں',
+      stepDay: 'دن منتخب کریں',
+      stepName: 'آپ کا نام',
+      namePlaceholder: 'اپنا پورا نام درج کریں',
+      note: 'نوٹ (اختیاری)',
+      notePlaceholder: 'آنے سے پہلے کوئی بات جو کلینک کو معلوم ہونی چاہیے',
+      slip: 'آمد کی درخواست',
+      clinic: 'شاخ',
+      day: 'دن',
+      time: 'وقت',
+      patient: 'نام',
+      phone: 'فون',
+      send: 'واٹس ایپ پر بھیجیں',
+      calendar: 'کیلنڈر میں شامل کریں',
+      confirm: 'یہ صرف درخواست ہے، حتمی بکنگ نہیں۔ براہ کرم کلینک کے جواب کا انتظار کریں، اور سرکاری تعطیلات میں سفر سے پہلے فون کر لیں۔',
+      greeting: 'السلام علیکم، میں کلینک آنا چاہتا/چاہتی ہوں۔',
+      noDates: 'اگلے چار ہفتوں میں کوئی تاریخ دستیاب نہیں۔ براہ کرم کلینک کو فون کریں۔'
+    },
+
+    heritage: {
+      languages: 'وہ زبانیں جو وہ بولتے تھے',
+      y1: '1925',
+      y1Text: 'حکیم مخدوم محمد مراد صدیقی سہون شریف میں پیدا ہوئے',
+      y2: '1993',
+      y2Text: 'حکیم محمد محسن صدیقی نے کلینکس چلانا شروع کیے',
+      y3: 'آج',
+      y3Text: 'سندھ بھر میں چار شاخیں، سندھ ہیلتھ کیئر کمیشن کے ساتھ رجسٹرڈ',
+      director: 'کلینک ڈائریکٹر',
+      founder: 'بانی',
+      founderName: 'حکیم مخدوم محمد مراد صدیقی'
+    },
+
+    tools: {
+      brand: 'مفید عام دواخانہ',
+      largerText: 'بڑا متن',
+      language: 'زبان',
+      menu: 'مینو',
+      close: 'مینو بند کریں',
+      share: 'شیئر کریں',
+      copied: 'لنک کاپی ہو گیا',
+      photos: 'تصاویر',
+      clinicLabel: 'کلینک',
+      preciseLocation: 'درست مقام دکھایا گیا ہے',
+      openMap: 'کھولیں',
+      backToTop: 'اوپر جائیں',
+      whatsapp: 'واٹس ایپ پر رابطہ کریں',
+      skip: 'مواد پر جائیں'
+    },
+
     common: {
       closed: 'بند',
       open: 'کھلا',
