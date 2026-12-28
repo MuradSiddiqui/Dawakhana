@@ -5,6 +5,9 @@ out/
 # Dependencies
 node_modules/
 
+# TypeScript incremental build cache
+*.tsbuildinfo
+
 # Env
 .env*
 !.env.example
