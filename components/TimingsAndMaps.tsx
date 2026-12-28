@@ -1,6 +1,5 @@
 'use client';
 import { useRef, useState } from 'react';
-import Image from 'next/image';
 import { Check, ExternalLink, Facebook, MapPin, Phone, Share2 } from 'lucide-react';
 import { branches, type Branch } from '../data/branches';
 import { branchPhotos } from '../data/photos';
@@ -9,6 +8,7 @@ import { useLanguage } from '../lib/LanguageContext';
 import { DAY_KEYS, formatSession, WEEK, weeklySessions, type Now } from '../lib/schedule';
 import { useNow } from '../lib/useNow';
 import { telUrl } from '../lib/whatsapp';
+import PhotoSlider from './PhotoSlider';
 import StatusLine from './StatusLine';
 
 // The bars run from the earliest opening to the latest closing across all clinics.
@@ -133,16 +133,7 @@ function BranchPanel({ branch, active, now }: { branch: Branch; active: boolean;
 				</div>
 			</div>
 
-			<h4 className="mt-10 font-display text-xl font-semibold text-leaf-900">{t('tools.photos')}</h4>
-			<ul className="no-scrollbar -mx-5 mt-4 flex snap-x scroll-px-5 gap-4 overflow-x-auto px-5 sm:mx-0 sm:px-0">
-				{branchPhotos[branch.id].map((src) => (
-					<li key={src} className="flex-none snap-start">
-						<a href={encodeURI(src)} target="_blank" rel="noopener noreferrer" className="group block overflow-clip rounded-2xl">
-							<Image src={src} alt={`Mufeed e aam Dawakhana ${branch.city}`} width={384} height={384} className="h-56 w-auto max-w-[80vw] object-cover transition-transform duration-500 group-hover:scale-105 sm:h-64" />
-						</a>
-					</li>
-				))}
-			</ul>
+			<PhotoSlider title={t('tools.photos')} photos={branchPhotos[branch.id]} alt={`Mufeed e aam Dawakhana ${branch.city}`} />
 		</div>
 	);
 }
