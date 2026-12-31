@@ -205,6 +205,18 @@ p {
 	from { opacity: 0; }
 }
 
+@keyframes greeting-in {
+	from { opacity: 0; transform: translateY(24px) scale(.96); }
+}
+
+@keyframes greeting-timer {
+	to { transform: scaleX(0); }
+}
+
+.greeting-timer {
+	animation: greeting-timer linear forwards;
+}
+
 .animate-fade-in {
 	animation: fade-in .6s ease-out both;
 }
@@ -227,6 +239,10 @@ p {
 
 	.panel-in {
 		animation: panel-in .5s var(--ease) both;
+	}
+
+	.greeting-in {
+		animation: greeting-in .7s var(--ease) both;
 	}
 
 	.pulse-dot::after {

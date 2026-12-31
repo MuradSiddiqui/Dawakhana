@@ -8,13 +8,14 @@ import Contact from '../components/Contact';
 import Footer from '../components/Footer';
 import FloatingButtons from '../components/FloatingButtons';
 import EventGif from '../components/EventGif';
+import NewYearGreeting from '../components/NewYearGreeting';
 
 export default function Page() {
 	return (
 		<>
 			{/* Event GIF - Configure in lib/eventGifConfig.ts */}
 			<EventGif />
-			<Header />
+			<NewYearGreeting />			<Header />
 			<main id="main">
 				<section id="home">
 					<Hero />

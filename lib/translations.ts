@@ -134,6 +134,13 @@ export const translations = {
       founderName: 'Hakeem Makhdoom Muhammad Murad Siddiqui'
     },
 
+    greeting: {
+      title: 'Happy New Year',
+      message: 'Wishing you and your family a year of good health and peace. Thank you for trusting us with your care.',
+      from: 'With warm wishes',
+      close: 'Close greeting'
+    },
+
     tools: {
       brand: 'Mufeed e aam Dawakhana',
       largerText: 'Larger text',
@@ -299,6 +306,13 @@ export const translations = {
       director: 'کلینک ڈائریکٹر',
       founder: 'بانی',
       founderName: 'حکیم مخدوم محمد مراد صدیقی'
+    },
+
+    greeting: {
+      title: 'نیا سال مبارک',
+      message: 'آپ اور آپ کے اہل خانہ کے لیے صحت اور سکون بھرے سال کی دعا۔ ہم پر اعتماد کرنے کا شکریہ۔',
+      from: 'نیک تمناؤں کے ساتھ',
+      close: 'پیغام بند کریں'
     },
 
     tools: {
